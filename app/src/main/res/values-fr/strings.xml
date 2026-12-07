@@ -14,6 +14,14 @@
     <string name="have_account">Vous avez déjà un compte ?</string>
     <string name="open">Se connecter</string>
     <string name="register_button">Créer un compte</string>
+    <string name="verify_email_label">Vérifier les e-mails</string>
+    <string name="verify_email_check_inbox_title">Vérifiez votre boîte de réception</string>
+    <string name="verify_email_check_inbox_subtitle">Nous avons envoyé un code de vérification à votre adresse e-mail</string>
+    <string name="verify_code_label">Vérifier</string>
+    <string name="did_not_receive_code">Vous n\'avez pas reçu le code ?</string>
+    <string name="resend_code">Renvoyer le code</string>
+
+
 
     //placeholders
     <string name="name_placeholder">Saisissez votre nom</string>
@@ -21,12 +29,23 @@
     <string name="password_placeholder">Saisissez votre mot de passe</string>
     <string name="confirmPassword_placeholder">Confirmez votre mot de passe</string>
 
-    //mensagens personalizadas de erros de cada campo
+    //Mensagens personalizadas de sucesso da API
+    <string name="register_success">Compte créé avec succès</string>
+    <string name="resend_code_success">Code renvoyé</string>
+
+    //mensagens personalizadas de erros da API
     <string name="name_error">Le nom doit contenir entre 3 et 100 caractères et uniquement des lettres et des espaces.</string>
     <string name="email_error">Veuillez saisir une adresse e-mail valide.</string>
     <string name="password_error">Le mot de passe doit contenir au moins 6 caractères.</string>
     <string name="password_confirm_error">Les mots de passe ne correspondent pas.</string>
     <string name="email_already_exist">Un compte est déjà associé à cette adresse e-mail.</string>
+    <string name="invalid_code">Code invalide.</string>
+    <string name="expired_code">Code expiré.</string>
+    <string name="too_many_attempts">Trop de tentatives incorrectes. Demandez un nouveau code.</string>
+    <string name="unknown_error">Erreur inconnue</string>
+    <string name="network_error">Erreur interne. Échec de la communication avec le serveur.</string>
+    <string name="internal_error_email">Impossible d\'envoyer l\'e-mail. Veuillez réessayer.</string>
+
 
     //mensagens de campos obrigatórios
     <string name="name_required">Le nom est obligatoire.</string>

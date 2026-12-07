@@ -14,6 +14,12 @@
     <string name="have_account">Zaten hesabınız var mı?</string>
     <string name="open">Giriş Yap</string>
     <string name="register_button">Hesap Oluştur</string>
+    <string name="verify_email_label">E-postayı kontrol et</string>
+    <string name="verify_email_check_inbox_title">Gelen kutunu kontrol et / Gelen kutunuzu kontrol edin</string>
+    <string name="verify_email_check_inbox_subtitle">E-postana bir doğrulama kodu gönderdik / E-postanıza bir doğrulama kodu gönderdik</string>
+    <string name="verify_code_label">Doğrula</string>
+    <string name="did_not_receive_code">Kodu almadınız mı?</string>
+    <string name="resend_code">Kodu yeniden gönder</string>
 
     //placeholders
     <string name="name_placeholder">Adınızı girin</string>
@@ -21,12 +27,23 @@
     <string name="password_placeholder">Şifrenizi girin</string>
     <string name="confirmPassword_placeholder">Şifrenizi tekrar girin</string>
 
-    //mensagens personalizadas de erros de cada campo
+    //Mensagens personalizadas de sucesso da API
+    <string name="register_success">Hesap Başarıyla Oluşturuldu</string>
+    <string name="resend_code_success">Kod yeniden gönderildi</string>
+
+    //mensagens personalizadas de erros da API
     <string name="name_error">Ad 3 ile 100 karakter arasında olmalı ve yalnızca harf ve boşluk içermelidir.</string>
     <string name="email_error">Geçerli bir e-posta adresi girin.</string>
     <string name="password_error">Şifre en az 6 karakter içermelidir.</string>
     <string name="password_confirm_error">Şifreler eşleşmiyor.</string>
     <string name="email_already_exist">Bu e-posta adresine zaten bağlı bir hesap var.</string>
+    <string name="invalid_code">Geçersiz kod.</string>
+    <string name="expired_code">Süresi dolmuş kod.</string>
+    <string name="too_many_attempts">Çok fazla hatalı deneme. Yeni bir kod isteyin.</string>
+    <string name="unknown_error">Bilinmeyen hata</string>
+    <string name="network_error">Dahili hata. Sunucuyla iletişim kurulamadı.</string>
+    <string name="internal_error_email">E-posta gönderilemedi. Tekrar deneyin.</string>
+
 
     //mensagens de campos obrigatórios
     <string name="name_required">Ad alanı zorunludur.</string>

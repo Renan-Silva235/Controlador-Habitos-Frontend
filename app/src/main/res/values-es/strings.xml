@@ -14,6 +14,12 @@
     <string name="have_account">¿Ya tienes una cuenta?</string>
     <string name="open">Iniciar sesión</string>
     <string name="register_button">Crear cuenta</string>
+    <string name="verify_email_label">Verificar correo electrónico</string>
+    <string name="verify_email_check_inbox_title">Revisa tu bandeja de entrada</string>
+    <string name="verify_email_check_inbox_subtitle">Enviamos un código de verificación a tu correo electrónico</string>
+    <string name="verify_code_label">Verificar</string>
+    <string name="did_not_receive_code">¿No recibiste el código?</string>
+    <string name="resend_code">Reenviar Código</string>
 
     //placeholders
     <string name="name_placeholder">Introduce tu nombre</string>
@@ -21,12 +27,23 @@
     <string name="password_placeholder">Introduce tu contraseña</string>
     <string name="confirmPassword_placeholder">Confirma tu contraseña</string>
 
-    //mensagens personalizadas de erros de cada campo
+    //Mensagens personalizadas de sucesso da API
+    <string name="register_success">Cuenta creada con éxito</string>
+    <string name="resend_code_success">Código reenviado</string>
+
+    //mensagens personalizadas de erros da API
     <string name="name_error">El nombre debe tener entre 3 y 100 caracteres y contener solo letras y espacios.</string>
     <string name="email_error">Introduce una dirección de correo electrónico válida.</string>
     <string name="password_error">La contraseña debe tener al menos 6 caracteres.</string>
     <string name="password_confirm_error">Las contraseñas no coinciden.</string>
     <string name="email_already_exist">Ya existe una cuenta vinculada a este correo electrónico.</string>
+    <string name="invalid_code">Código no válido.</string>
+    <string name="expired_code">Código caducado.</string>
+    <string name="too_many_attempts">Demasiados intentos incorrectos. Solicita un nuevo código.</string>
+    <string name="unknown_error">Error desconocido</string>
+    <string name="network_error">Error interno. Error al intentar comunicarse con el servidor.</string>
+    <string name="internal_error_email">No se pudo enviar el correo electrónico. Inténtalo de nuevo.</string>
+
 
     //mensagens de campos obrigatórios
     <string name="name_required">El nombre es obligatorio.</string>
