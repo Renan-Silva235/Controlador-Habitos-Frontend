@@ -1,7 +1,7 @@
 package com.renansilva235.controlador_habitos.data.remote.dto
 
-data class RegisterResponse(
+data class ApiResponse(
     val success: Boolean,
-    val codes: String,
+    val code: String,
     val data: Any? = null
 )

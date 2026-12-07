@@ -5,3 +5,11 @@ data class RegisterRequest(
     val email: String,
     val password: String
 )
+
+data class VerifyEmailRequest(
+    val email: String,
+    val code: String
+)
+data class ResendCodeRequest(
+    val email: String,
+)

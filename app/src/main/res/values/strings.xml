@@ -1,37 +1,56 @@
 <resources>
     //Strings da tela de criar conta
     //labels
-    <string name="app_name">Controlador_Habitos</string>
-    <string name="back">Voltar</string>
-    <string name="register_title">Criar Conta</string>
-    <string name="name">Nome</string>
-    <string name="email">E-mail</string>
-    <string name="password">Senha</string>
-    <string name="confirmPassword">Confirmar Senha</string>
-    <string name="tip">Mínimo de 6 caracteres</string>
-    <string name="terms_prefix">Li e aceito os</string>
-    <string name="terms_link">Termos de Uso</string>
-    <string name="have_account">Já possui uma conta?</string>
-    <string name="open">Entrar</string>
-    <string name="register_button">Criar Conta</string>
+    <string name="app_name">Habit Tracker</string>
+    <string name="back">Back</string>
+    <string name="register_title">Create Account</string>
+    <string name="name">Name</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirmPassword">Confirm Password</string>
+    <string name="tip">Minimum of 6 characters</string>
+    <string name="terms_prefix">I have read and accept the </string>
+    <string name="terms_link">Terms of Use</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="open">Sign In</string>
+    <string name="register_button">Create Account</string>
+    <string name="verify_email_label">Check email</string>
+    <string name="verify_email_check_inbox_title">Check your inbox</string>
+    <string name="verify_email_check_inbox_subtitle">We sent a verification code to your email</string>
+    <string name="verify_code_label">Verify</string>
+    <string name="did_not_receive_code">Didn\'t receive the code?</string>
+    <string name="resend_code">Resend Code</string>
 
-    //placeholders
-    <string name="name_placeholder">Digite o seu nome</string>
-    <string name="email_placeholder">Digite o seu e-mail</string>
-    <string name="password_placeholder">Digite a sua Senha</string>
-    <string name="confirmPassword_placeholder">Confirme a sua Senha</string>
 
-    //mensagens personalizadas de erros de cada campo
-    <string name="name_error">O nome deve ter entre 3 a 100 caracteres e conter apenas letras e espaços.</string>
-    <string name="email_error">Informe um endereço de e-mail válido.</string>
-    <string name="password_error">A senha deve conter pelo menos 6 caracteres.</string>
-    <string name="password_confirm_error">As senhas não coincidem.</string>
-    <string name="error_realize_register">Erro ao realizar cadastro.</string>
+
+    <!-- Placeholders -->
+    <string name="name_placeholder">Enter your name</string>
+    <string name="email_placeholder">Enter your email</string>
+    <string name="password_placeholder">Enter your password</string>
+    <string name="confirmPassword_placeholder">Confirm your password</string>
+
+    //Mensagens personalizadas de sucesso da API
+    <string name="register_success">Account Created Successfully</string>
+    <string name="resend_code_success">Code resent</string>
+
+    //mensagens personalizadas de erros da API
+    <string name="name_error">Name must contain between 3 and 100 characters and only letters and spaces.</string>
+    <string name="email_error">Enter a valid email address.</string>
+    <string name="password_error">Password must contain at least 6 characters.</string>
+    <string name="password_confirm_error">Passwords do not match.</string>
+    <string name="email_already_exist">	An account is already linked to this email.</string>
+    <string name="invalid_code">Invalid code.</string>
+    <string name="expired_code">Expired code.</string>
+    <string name="too_many_attempts">Too many incorrect attempts. Request a new code.</string>
+    <string name="unknown_error">Unknown error</string>
+    <string name="network_error">Internal error. Failed to communicate with the server.</string>
+    <string name="internal_error_email">Could not send email. Please try again.</string>
+
 
     //mensagens de campos obrigatórios
-    <string name="name_required">Nome é obrigatório.</string>
-    <string name="email_required">E-mail é obrigatório.</string>
-    <string name="password_required">Senha é obrigatória.</string>
-    <string name="password_confirm_required">Confirmação de senha é obrigatória.</string>
-    <string name="terms_required">Você precisa aceitar os Termos de Uso.</string>
+    <string name="name_required">Name is required.</string>
+    <string name="email_required">Email is required.</string>
+    <string name="password_required">Password is required.</string>
+    <string name="password_confirm_required">Password confirmation is required.</string>
+    <string name="terms_required">You must accept the Terms of Use.</string>
 </resources>

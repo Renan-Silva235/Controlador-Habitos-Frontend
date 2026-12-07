@@ -53,8 +53,18 @@ import android.content.res.Configuration
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
+import com.renansilva235.controlador_habitos.presentation.components.BackButton
+import com.renansilva235.controlador_habitos.presentation.components.FeedbackSnackbar
+import com.renansilva235.controlador_habitos.utils.localization.StringValue
 @Composable
-fun RegisterScreen(){
+fun RegisterScreen(
+    onNavigateToVerification: (String) -> Unit = {}
+) {
     val viewModel: RegisterViewModel = viewModel()
     var passwordVisible by remember { mutableStateOf(false) }
     var passwordConfirmVisible by remember { mutableStateOf(false) }
@@ -64,320 +74,312 @@ fun RegisterScreen(){
     val isLoading = viewModel.isLoading
     val registerSuccess = viewModel.registerSuccess
     val registerError = viewModel.registerError
+    val context = LocalContext.current
+    val snackbarHostState = remember { SnackbarHostState() }
 
-    Column(modifier = Modifier
-                      .fillMaxSize()
-                      .background(colorResource(R.color.background))
-                      .verticalScroll(rememberScrollState())
-                      .padding(horizontal = 24.dp,
-                                vertical = if (isLandscape) 16.dp else 50.dp
-                      ),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+    LaunchedEffect(registerSuccess) {
+        if (registerSuccess) {
+            val targetEmail = viewModel.email
+            onNavigateToVerification(targetEmail)
+            viewModel.clearFields()
 
-         ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.clickable{
+        }
+    }
 
-            }
-        ) {
-            Text(
-                text = "‹",
-                style = MaterialTheme.typography.headlineMedium,
-                color = colorResource(R.color.primary)
-
-            )
-
-            Text(
-                text = stringResource(R.string.back),
-                modifier = Modifier.padding(start = 8.dp),
-                color = colorResource(R.color.primary)
+    LaunchedEffect(registerError) {
+        if (registerError != StringValue.Empty) {
+            snackbarHostState.showSnackbar(
+                message = registerError.asString(context)
             )
         }
+    }
 
-        Text(
-            text = stringResource(R.string.register_title),
-            style = MaterialTheme.typography.headlineMedium.copy(
-                fontWeight = FontWeight.Bold,
-            ),
-            modifier = Modifier.align(Alignment.Start),
-            color = colorResource(R.color.text_primary)
-        )
-
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            maxItemsInEachRow = if(isLandscape) 2 else 1,
-            horizontalArrangement = Arrangement.spacedBy(24.dp),
+    Scaffold(
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        containerColor = colorResource(R.color.background)
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .background(colorResource(R.color.background))
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    horizontal = 24.dp,
+                    vertical = if (isLandscape) 16.dp else 50.dp
+                ),
             verticalArrangement = Arrangement.spacedBy(12.dp)
+
         ) {
-            Column(
-                modifier = Modifier.weight(1f),
+            BackButton()
+
+            Text(
+                text = stringResource(R.string.register_title),
+                style = MaterialTheme.typography.headlineMedium.copy(
+                    fontWeight = FontWeight.Bold,
+                ),
+                modifier = Modifier.align(Alignment.Start),
+                color = colorResource(R.color.text_primary)
+            )
+
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                maxItemsInEachRow = if (isLandscape) 2 else 1,
+                horizontalArrangement = Arrangement.spacedBy(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                OutlinedTextField(
-                    value = viewModel.name,
-                    onValueChange = { viewModel.name = it },
-                    label = { Text(stringResource(R.string.name)) },
-                    placeholder = {
-                        Text(
-                            text = stringResource(R.string.name_placeholder),
-                            modifier = Modifier.alpha(0.5f)
-                        )
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedLabelColor = colorResource(R.color.text_primary),
-                        unfocusedLabelColor = colorResource(R.color.text_primary)
-                    ),
-                    isError = viewModel.nameError
-                )
-
-                if(viewModel.nameError){
-                    Text(
-                        text = stringResource(
-                            if(viewModel.nameRequiredError){
-                                R.string.name_required
-                            }else{
-                                R.string.name_error
-                            }
-                        ),
-                        color = colorResource(R.color.fieldError),
-                        fontSize = 12.sp
-                    )
-                }
-
-                OutlinedTextField(
-                    value = viewModel.email,
-                    onValueChange = { viewModel.email = it },
-                    label = { Text(stringResource(R.string.email)) },
-                    placeholder = {
-                        Text(
-                            text = stringResource(R.string.email_placeholder),
-                            modifier = Modifier.alpha(0.5f)
-
-                        )
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedLabelColor = colorResource(R.color.text_primary),
-                        unfocusedLabelColor = colorResource(R.color.text_primary)
-                    ),
-                    isError = viewModel.emailError
-                )
-
-                if(viewModel.emailError){
-                    Text(
-                        text = stringResource(
-                            if(viewModel.emailRequiredError){
-                                R.string.email_required
-                            }else{
-                                R.string.email_error
-                            }
-                        ),
-                        color = colorResource(R.color.fieldError),
-                        fontSize = 12.sp
-                    )
-                }
-
-                OutlinedTextField(
-                    value = viewModel.password,
-                    onValueChange = { viewModel.password = it },
-                    label = { Text(stringResource(R.string.password)) },
-                    placeholder = {
-                        Text(
-                            text = stringResource(R.string.password_placeholder),
-                            modifier = Modifier.alpha(0.5f)
-                        )
-                    },
-                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedLabelColor = colorResource(R.color.text_primary),
-                        unfocusedLabelColor = colorResource(R.color.text_primary)
-                    ),
-                    isError = viewModel.passwordError,
-                    trailingIcon = {
-                        IconButton(onClick = {
-                            passwordVisible = !passwordVisible
-                        }) {
-                            Icon(
-                                imageVector = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                contentDescription = null
-                            )
-                        }
-                    }
-                )
-
-                if(viewModel.passwordError){
-                    Text(
-                        text = stringResource(
-                            if(viewModel.passwordRequiredError){
-                                R.string.password_required
-                            }else{
-                                R.string.password_error
-                            }
-                        ),
-                        color = colorResource(R.color.fieldError),
-                        fontSize = 12.sp
-                    )
-                }else{
-                    Text(
-                        text = stringResource(R.string.tip),
-                        Modifier.alpha(0.5f),
-                        fontSize = 14.sp
-                    )
-                }
-            }
-
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                OutlinedTextField(
-                    value = viewModel.passwordConfirm,
-                    onValueChange = { viewModel.passwordConfirm = it },
-                    label = { Text(stringResource(R.string.confirmPassword)) },
-                    placeholder = {
-                        Text(
-                            text = stringResource(R.string.confirmPassword_placeholder),
-                            modifier = Modifier.alpha(0.5f)
-                        )
-                    },
-                    visualTransformation = if(passwordConfirmVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedLabelColor = colorResource(R.color.text_primary),
-                        unfocusedLabelColor = colorResource(R.color.text_primary)
-                    ),
-                    isError = viewModel.passwordConfirmError,
-                    trailingIcon = {
-                        IconButton(onClick = {
-                            passwordConfirmVisible = !passwordConfirmVisible
-                        }) {
-                            Icon(
-                                imageVector = if (passwordConfirmVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                contentDescription = null
-                            )
-                        }
-                    }
-                )
-
-                if(viewModel.passwordConfirmError){
-                    Text(
-                        text = stringResource(
-                            if(viewModel.passwordConfirmRequiredError && viewModel.password != ""){
-                                R.string.password_confirm_required
-                            }else{
-                                R.string.password_confirm_error
-                            }
-                        ),
-                        color = colorResource(R.color.fieldError),
-                        fontSize = 12.sp
-                    )
-                }
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(
-                        checked = viewModel.termsAccepted,
-                        onCheckedChange = { viewModel.termsAccepted = it },
-                        colors = CheckboxDefaults.colors(
-                            checkedColor = colorResource(R.color.primary),
-                            uncheckedColor = colorResource(R.color.text_primary),
-                            checkmarkColor = colorResource(R.color.background)
-                        )
-                    )
-
-                    Text(
-                        text = buildAnnotatedString {
-                            append(stringResource(R.string.terms_prefix))
-                            withLink(
-                                LinkAnnotation.Clickable(
-                                    tag = "terms",
-                                    linkInteractionListener = {
-                                        //to do
-                                    },
-                                    styles = TextLinkStyles(
-                                        style = SpanStyle(
-                                            color = primaryColor,
-                                            textDecoration = TextDecoration.Underline
-                                        )
-                                    )
-
-                                )
-                            ){
-                                append(stringResource(R.string.terms_link))
-                            }
-                        }
-                    )
-                }
-
-                if (viewModel.termsAcceptedError) {
-                    Text(
-                        text = stringResource(R.string.terms_required),
-                        color = Color.Red,
-                        fontSize = 12.sp
-                    )
-                }
-
-                Button(
-                    onClick = {
-                        viewModel.registerUser()
-                    },
-                    modifier = Modifier.fillMaxWidth().height(50.dp),
-                    shape = RoundedCornerShape(8.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = colorResource(R.color.primary),
-                        contentColor = Color.White
-                    ),
-                    enabled = !isLoading
-
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text(
-                        text = if(isLoading) "cadastrando..." else stringResource(R.string.register_button),
-                        fontWeight = FontWeight.Bold
+                    OutlinedTextField(
+                        value = viewModel.name,
+                        onValueChange = { viewModel.name = it },
+                        label = { Text(stringResource(R.string.name)) },
+                        placeholder = {
+                            Text(
+                                text = stringResource(R.string.name_placeholder),
+                                modifier = Modifier.alpha(0.5f)
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedLabelColor = colorResource(R.color.text_primary),
+                            unfocusedLabelColor = colorResource(R.color.text_primary)
+                        ),
+                        isError = viewModel.nameError,
+                        singleLine = true
                     )
+
+                    if (viewModel.nameError) {
+                        Text(
+                            text = stringResource(
+                                if (viewModel.nameRequiredError) {
+                                    R.string.name_required
+                                } else {
+                                    R.string.name_error
+                                }
+                            ),
+                            color = colorResource(R.color.fieldError),
+                            fontSize = 12.sp
+                        )
+                    }
+
+                    OutlinedTextField(
+                        value = viewModel.email,
+                        onValueChange = { viewModel.email = it.lowercase() },
+                        label = { Text(stringResource(R.string.email)) },
+                        placeholder = {
+                            Text(
+                                text = stringResource(R.string.email_placeholder),
+                                modifier = Modifier.alpha(0.5f)
+
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedLabelColor = colorResource(R.color.text_primary),
+                            unfocusedLabelColor = colorResource(R.color.text_primary)
+                        ),
+                        isError = viewModel.emailError
+                    )
+
+                    if (viewModel.emailError) {
+                        Text(
+                            text = stringResource(
+                                if (viewModel.emailRequiredError) {
+                                    R.string.email_required
+                                } else {
+                                    R.string.email_error
+                                }
+                            ),
+                            color = colorResource(R.color.fieldError),
+                            fontSize = 12.sp
+                        )
+                    }
+
+                    OutlinedTextField(
+                        value = viewModel.password,
+                        onValueChange = { viewModel.password = it },
+                        label = { Text(stringResource(R.string.password)) },
+                        placeholder = {
+                            Text(
+                                text = stringResource(R.string.password_placeholder),
+                                modifier = Modifier.alpha(0.5f)
+                            )
+                        },
+                        visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedLabelColor = colorResource(R.color.text_primary),
+                            unfocusedLabelColor = colorResource(R.color.text_primary)
+                        ),
+                        isError = viewModel.passwordError,
+                        trailingIcon = {
+                            IconButton(onClick = {
+                                passwordVisible = !passwordVisible
+                            }) {
+                                Icon(
+                                    imageVector = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                                    contentDescription = null
+                                )
+                            }
+                        }
+                    )
+
+                    if (viewModel.passwordError) {
+                        Text(
+                            text = stringResource(
+                                if (viewModel.passwordRequiredError) {
+                                    R.string.password_required
+                                } else {
+                                    R.string.password_error
+                                }
+                            ),
+                            color = colorResource(R.color.fieldError),
+                            fontSize = 12.sp
+                        )
+                    } else {
+                        Text(
+                            text = stringResource(R.string.tip),
+                            Modifier.alpha(0.5f),
+                            fontSize = 14.sp
+                        )
+                    }
                 }
 
-                registerError?.let { error ->
-                    Text(
-                        text = error,
-                        color = MaterialTheme.colorScheme.error
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    OutlinedTextField(
+                        value = viewModel.passwordConfirm,
+                        onValueChange = { viewModel.passwordConfirm = it },
+                        label = { Text(stringResource(R.string.confirmPassword)) },
+                        placeholder = {
+                            Text(
+                                text = stringResource(R.string.confirmPassword_placeholder),
+                                modifier = Modifier.alpha(0.5f)
+                            )
+                        },
+                        visualTransformation = if (passwordConfirmVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedLabelColor = colorResource(R.color.text_primary),
+                            unfocusedLabelColor = colorResource(R.color.text_primary)
+                        ),
+                        isError = viewModel.passwordConfirmError,
+                        trailingIcon = {
+                            IconButton(onClick = {
+                                passwordConfirmVisible = !passwordConfirmVisible
+                            }) {
+                                Icon(
+                                    imageVector = if (passwordConfirmVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                                    contentDescription = null
+                                )
+                            }
+                        }
                     )
+
+                    if (viewModel.passwordConfirmError) {
+                        Text(
+                            text = stringResource(
+                                if (viewModel.passwordConfirmRequiredError && viewModel.password != "") {
+                                    R.string.password_confirm_required
+                                } else {
+                                    R.string.password_confirm_error
+                                }
+                            ),
+                            color = colorResource(R.color.fieldError),
+                            fontSize = 12.sp
+                        )
+                    }
+
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(
+                            checked = viewModel.termsAccepted,
+                            onCheckedChange = { viewModel.termsAccepted = it },
+                            colors = CheckboxDefaults.colors(
+                                checkedColor = colorResource(R.color.primary),
+                                uncheckedColor = colorResource(R.color.text_primary),
+                                checkmarkColor = colorResource(R.color.background)
+                            )
+                        )
+
+                        Text(
+                            text = buildAnnotatedString {
+                                append(stringResource(R.string.terms_prefix))
+                                withLink(
+                                    LinkAnnotation.Clickable(
+                                        tag = "terms",
+                                        linkInteractionListener = {
+                                            //to do
+                                        },
+                                        styles = TextLinkStyles(
+                                            style = SpanStyle(
+                                                color = primaryColor,
+                                                textDecoration = TextDecoration.Underline
+                                            )
+                                        )
+
+                                    )
+                                ) {
+                                    append(stringResource(R.string.terms_link))
+                                }
+                            }
+                        )
+                    }
+
+                    if (viewModel.termsAcceptedError) {
+                        Text(
+                            text = stringResource(R.string.terms_required),
+                            color = Color.Red,
+                            fontSize = 12.sp
+                        )
+                    }
+
+                    Button(
+                        onClick = {
+                            viewModel.registerUser()
+                        },
+                        modifier = Modifier.fillMaxWidth().height(50.dp),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = colorResource(R.color.primary),
+                            contentColor = Color.White
+                        ),
+                        enabled = !isLoading
+
+                    ) {
+                        Text(
+                            text = if (isLoading) "cadastrando..." else stringResource(R.string.register_button),
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
                 }
 
-                if(registerSuccess){
-                    Text(
-                        text = "Cadastro Realizado com Sucesso!",
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
+
+
             }
+            Text(
+                text = stringResource(R.string.have_account),
+                modifier = Modifier.clickable {
+
+                }.align(Alignment.CenterHorizontally).alpha(0.5f),
+                style = MaterialTheme.typography.labelLarge,
+
+                )
+
+            Text(
+                text = stringResource(R.string.open),
+                color = colorResource(R.color.primary),
+                modifier = Modifier.clickable {
+
+                }.align(Alignment.CenterHorizontally),
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold
+            )
         }
-
-
-
-
-
-
-        Text(
-            text = stringResource(R.string.have_account),
-            modifier = Modifier.clickable{
-
-            }.align(Alignment.CenterHorizontally).alpha(0.5f),
-            style = MaterialTheme.typography.labelLarge,
-
-        )
-
-        Text(
-            text = stringResource(R.string.open),
-            color = colorResource(R.color.primary),
-            modifier = Modifier.clickable{
-
-            }.align(Alignment.CenterHorizontally),
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold
-        )
-
-
     }
 }

@@ -11,13 +11,12 @@ import com.renansilva235.controlador_habitos.data.remote.dto.RegisterRequest
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
-import com.renansilva235.controlador_habitos.data.remote.dto.ErrorResponse
-import com.google.gson.Gson
-import android.util.Log
-import com.renansilva235.controlador_habitos.data.remote.dto.RegisterResponse
-import okhttp3.Response
+import com.renansilva235.controlador_habitos.R
+import com.renansilva235.controlador_habitos.utils.localization.StringValue
 
-class RegisterViewModel : ViewModel() {
+class RegisterViewModel(
+    private val registerApi: RegisterApi = RegisterApi.instance
+) : ViewModel() {
     var name by mutableStateOf("")
     var email by mutableStateOf("")
     var password by mutableStateOf("")
@@ -36,7 +35,7 @@ class RegisterViewModel : ViewModel() {
     var passwordConfirmRequiredError by mutableStateOf(false)
     var isLoading by mutableStateOf(false)
     var registerSuccess by mutableStateOf<Boolean>(false)
-    var registerError by mutableStateOf<String?>(null)
+    var registerError by mutableStateOf<StringValue>(StringValue.Empty)
     fun isNameValid() : Boolean {
         return name.isNotBlank() &&
                 name.trim().length in 3..100 &&
@@ -45,9 +44,9 @@ class RegisterViewModel : ViewModel() {
 
     fun isEmailValid() : Boolean {
         return email.isNotBlank() &&
-            Patterns.EMAIL_ADDRESS
-            .matcher(email)
-            .matches()
+                Patterns.EMAIL_ADDRESS
+                    .matcher(email)
+                    .matches()
     }
 
     fun isPasswordValid() : Boolean {
@@ -89,43 +88,52 @@ class RegisterViewModel : ViewModel() {
     fun registerUser(){
         if(!validateForm()) return
 
-         viewModelScope.launch {
-             isLoading = true
-             registerError = null
-             registerSuccess = false
+        viewModelScope.launch {
+            isLoading = true
+            registerSuccess = false
+            registerError = StringValue.Empty
 
             try {
-                val response = RegisterApi.instance.register(
+                val response = registerApi.register(
                     RegisterRequest(
                         name = name.trim(),
-                        email = email.trim(),
+                        email = email.trim().lowercase(),
                         password = password
                     )
                 )
 
-                var successResponse: RegisterResponse = RegisterResponse(
-                    success = response.success,
-                    codes = response.codes,
-                    data = response.data
-                )
-                //if(!response.success) registerError = response.msg
-                println(successResponse)
+                if(response.success && response.code == "REGISTER_SUCCESS"){
+                    registerSuccess = true
+                }
             }catch (error: HttpException){
-                val errorBody = error.response()?.errorBody()?.string()
-                val errorResponse = errorBody?.let{
-                    Gson().fromJson(it, ErrorResponse::class.java)
+                val rawError = error.response()?.errorBody()?.string()
+                registerError = when {
+                    rawError?.contains("INVALID_ARGUMENTS_EMAILALREADYEXIST") == true -> StringValue.StringResource(R.string.email_already_exist)
+                    rawError?.contains("INVALID_ARGUMENTS_EMAIL") == true -> StringValue.StringResource(R.string.email_error)
+                    rawError?.contains("INVALID_ARGUMENTS_PASSWORD") == true -> StringValue.StringResource(R.string.password_error)
+                    rawError?.contains("INTERNAL_ERROR_EMAIL") == true -> StringValue.StringResource(R.string.internal_error_email)
+                    else -> StringValue.StringResource(R.string.unknown_error)
+
                 }
 
-                //registerError = errorResponse?.message ?: getApplication<Application>().resources.getString(R.string.sample_string)
-
             }
-             catch (error: IOException){
-                 registerError = "Não foi possível conectar ao servidor."
-             }
-             finally {
-                 isLoading = false
-             }
-         }
+            catch (error: IOException){
+                registerError = StringValue.StringResource(R.string.network_error)
+            }
+            finally {
+                isLoading = false
+            }
+        }
 
+    }
+
+    fun clearFields(){
+        name = ""
+        email = ""
+        password = ""
+        passwordConfirm = ""
+        termsAccepted = false
+        registerSuccess = false
+        registerError = StringValue.Empty
     }
 }
