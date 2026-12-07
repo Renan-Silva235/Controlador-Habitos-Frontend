@@ -145,7 +145,9 @@ fun RegisterScreen(
                         modifier = Modifier.fillMaxWidth(),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedLabelColor = colorResource(R.color.text_primary),
-                            unfocusedLabelColor = colorResource(R.color.text_primary)
+                            unfocusedLabelColor = colorResource(R.color.text_primary),
+                            focusedTextColor = colorResource(R.color.text_primary),
+                            unfocusedTextColor = colorResource(R.color.text_primary),
                         ),
                         isError = viewModel.nameError,
                         singleLine = true
@@ -179,7 +181,9 @@ fun RegisterScreen(
                         modifier = Modifier.fillMaxWidth(),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedLabelColor = colorResource(R.color.text_primary),
-                            unfocusedLabelColor = colorResource(R.color.text_primary)
+                            unfocusedLabelColor = colorResource(R.color.text_primary),
+                            focusedTextColor = colorResource(R.color.text_primary),
+                            unfocusedTextColor = colorResource(R.color.text_primary),
                         ),
                         isError = viewModel.emailError
                     )
@@ -212,7 +216,9 @@ fun RegisterScreen(
                         modifier = Modifier.fillMaxWidth(),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedLabelColor = colorResource(R.color.text_primary),
-                            unfocusedLabelColor = colorResource(R.color.text_primary)
+                            unfocusedLabelColor = colorResource(R.color.text_primary),
+                            focusedTextColor = colorResource(R.color.text_primary),
+                            unfocusedTextColor = colorResource(R.color.text_primary),
                         ),
                         isError = viewModel.passwordError,
                         trailingIcon = {
@@ -266,7 +272,9 @@ fun RegisterScreen(
                         modifier = Modifier.fillMaxWidth(),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedLabelColor = colorResource(R.color.text_primary),
-                            unfocusedLabelColor = colorResource(R.color.text_primary)
+                            unfocusedLabelColor = colorResource(R.color.text_primary),
+                            focusedTextColor = colorResource(R.color.text_primary),
+                            unfocusedTextColor = colorResource(R.color.text_primary),
                         ),
                         isError = viewModel.passwordConfirmError,
                         trailingIcon = {
