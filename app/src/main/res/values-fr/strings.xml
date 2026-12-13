@@ -20,6 +20,11 @@
     <string name="verify_code_label">Vérifier</string>
     <string name="did_not_receive_code">Vous n\'avez pas reçu le code ?</string>
     <string name="resend_code">Renvoyer le code</string>
+    <string name="login_subtitle">Votre progression commence ici.</string>
+    <string name="remember_me">Rester connecté</string>
+    <string name="logging_in">connexion...</string>
+    <string name="forgot_password">Mot de passe oublié</string>
+    <string name="no_account">Pas encore de compte ?</string>
 
 
 
@@ -45,7 +50,8 @@
     <string name="unknown_error">Erreur inconnue</string>
     <string name="network_error">Erreur interne. Échec de la communication avec le serveur.</string>
     <string name="internal_error_email">Impossible d\'envoyer l\'e-mail. Veuillez réessayer.</string>
-
+    <string name="login_error">E-mail ou mot de passe incorrect.</string>
+    <string name="too_many_login_attempts">Trop de tentatives incorrectes. Réessayez dans 5 minutes.</string>
 
     //mensagens de campos obrigatórios
     <string name="name_required">Le nom est obligatoire.</string>

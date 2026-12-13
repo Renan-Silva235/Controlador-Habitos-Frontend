@@ -20,6 +20,11 @@
     <string name="verify_code_label">Doğrula</string>
     <string name="did_not_receive_code">Kodu almadınız mı?</string>
     <string name="resend_code">Kodu yeniden gönder</string>
+    <string name="login_subtitle">İlerlemen burada başlıyor.</string>
+    <string name="remember_me">Oturumumu açık tut</string>
+    <string name="logging_in">giriş yapılıyor...</string>
+    <string name="forgot_password">Şifremi unuttum</string>
+    <string name="no_account">Henüz hesabın yok mu?</string>
 
     //placeholders
     <string name="name_placeholder">Adınızı girin</string>
@@ -43,7 +48,8 @@
     <string name="unknown_error">Bilinmeyen hata</string>
     <string name="network_error">Dahili hata. Sunucuyla iletişim kurulamadı.</string>
     <string name="internal_error_email">E-posta gönderilemedi. Tekrar deneyin.</string>
-
+    <string name="login_error">E-posta veya şifre hatalı.</string>
+    <string name="too_many_login_attempts">Çok fazla hatalı deneme. 5 dakika sonra tekrar dene.</string>
 
     //mensagens de campos obrigatórios
     <string name="name_required">Ad alanı zorunludur.</string>

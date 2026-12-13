@@ -1,7 +1,7 @@
 package com.renansilva235.controlador_habitos.viewModel.user
 
 import com.renansilva235.controlador_habitos.data.remote.api.RegisterApi
-import com.renansilva235.controlador_habitos.data.remote.dto.ApiResponse
+import com.renansilva235.controlador_habitos.data.remote.dto.response.ApiResponse
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk

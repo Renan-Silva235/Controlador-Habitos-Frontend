@@ -20,6 +20,11 @@
     <string name="verify_code_label">Verificar</string>
     <string name="did_not_receive_code">¿No recibiste el código?</string>
     <string name="resend_code">Reenviar Código</string>
+    <string name="login_subtitle">Tu progreso empieza aquí.</string>
+    <string name="remember_me">Mantenerme conectado</string>
+    <string name="logging_in">iniciando sesión...</string>
+    <string name="forgot_password">Olvidé mi contraseña</string>
+    <string name="no_account">¿Todavía no tienes cuenta?</string>
 
     //placeholders
     <string name="name_placeholder">Introduce tu nombre</string>
@@ -43,7 +48,8 @@
     <string name="unknown_error">Error desconocido</string>
     <string name="network_error">Error interno. Error al intentar comunicarse con el servidor.</string>
     <string name="internal_error_email">No se pudo enviar el correo electrónico. Inténtalo de nuevo.</string>
-
+    <string name="login_error">Correo o contraseña incorrectos.</string>
+    <string name="too_many_login_attempts">Demasiados intentos incorrectos. Inténtalo de nuevo en 5 minutos.</string>
 
     //mensagens de campos obrigatórios
     <string name="name_required">El nombre es obligatorio.</string>
