@@ -3,10 +3,12 @@ package com.renansilva235.controlador_habitos.viewModel.auth
 import com.renansilva235.controlador_habitos.R
 import com.renansilva235.controlador_habitos.data.remote.api.LoginApi
 import com.renansilva235.controlador_habitos.data.remote.dto.response.LoginResponse
+import com.renansilva235.controlador_habitos.security.TokenStorage
 import com.renansilva235.controlador_habitos.utils.localization.StringValue
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -35,6 +37,7 @@ import java.io.IOException
 class LoginViewModelTest {
 
     private lateinit var loginApi: LoginApi
+    private lateinit var tokenStorage: TokenStorage
     private lateinit var viewModel: LoginViewModel
     private val testDispatcher = StandardTestDispatcher()
 
@@ -42,7 +45,8 @@ class LoginViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         loginApi = mockk()
-        viewModel = LoginViewModel(loginApi)
+        tokenStorage = mockk(relaxed = true)
+        viewModel = LoginViewModel(tokenStorage, loginApi)
     }
 
     @After
@@ -138,6 +142,31 @@ class LoginViewModelTest {
         assertFalse(viewModel.emailNotVerified)
         assertFalse(viewModel.isLoading)
         assertEquals(StringValue.Empty, viewModel.loginError)
+    }
+
+    @Test
+    fun `login with success response should save tokens`() = runTest(testDispatcher) {
+        fillValidForm()
+        coEvery { loginApi.login(any()) } returns LoginResponse(
+            accessToken = "access",
+            refreshToken = "refresh"
+        )
+
+        viewModel.login()
+        advanceUntilIdle()
+
+        verify(exactly = 1) { tokenStorage.saveTokens("access", "refresh") }
+    }
+
+    @Test
+    fun `login with error should not save tokens`() = runTest(testDispatcher) {
+        fillValidForm()
+        coEvery { loginApi.login(any()) } throws httpError("UNAUTHORIZED_LOGIN")
+
+        viewModel.login()
+        advanceUntilIdle()
+
+        verify(exactly = 0) { tokenStorage.saveTokens(any(), any()) }
     }
 
     @Test

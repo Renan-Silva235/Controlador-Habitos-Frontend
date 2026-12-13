@@ -1,7 +1,5 @@
 package com.renansilva235.controlador_habitos.viewModel.auth
 
-
-import android.os.Build
 import android.util.Patterns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,12 +9,14 @@ import androidx.lifecycle.viewModelScope
 import com.renansilva235.controlador_habitos.R
 import com.renansilva235.controlador_habitos.data.remote.api.LoginApi
 import com.renansilva235.controlador_habitos.data.remote.dto.request.LoginRequest
+import com.renansilva235.controlador_habitos.security.TokenStorage
 import com.renansilva235.controlador_habitos.utils.localization.StringValue
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
 
 class LoginViewModel(
+    private val tokenStorage: TokenStorage,
     private val loginApi: LoginApi = LoginApi.instance
 ) : ViewModel() {
     var email by mutableStateOf("")
@@ -70,12 +70,12 @@ class LoginViewModel(
                     LoginRequest(
                         email = email.trim().lowercase(),
                         password = password,
-                        deviceName = Build.MODEL,
+                        deviceName = android.os.Build.MODEL,
                         notificationToken = "TEMPORARY_TOKEN"
                     )
                 )
 
-                // TODO: salvar response.accessToken e response.refreshToken (Keystore)
+                tokenStorage.saveTokens(response.accessToken, response.refreshToken)
                 loginSuccess = true
             } catch (error: HttpException) {
                 val rawError = error.response()?.errorBody()?.string()

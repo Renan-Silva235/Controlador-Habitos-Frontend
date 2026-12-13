@@ -58,6 +58,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.renansilva235.controlador_habitos.R
 import com.renansilva235.controlador_habitos.utils.localization.StringValue
 import com.renansilva235.controlador_habitos.viewModel.auth.LoginViewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.renansilva235.controlador_habitos.security.TokenStorage
 
 @Composable
 fun LoginScreen(
@@ -66,11 +69,15 @@ fun LoginScreen(
     onNavigateToRegister: () -> Unit = {},
     onNavigateToForgotPassword: () -> Unit = {}
 ) {
-    val viewModel: LoginViewModel = viewModel()
+    val context = LocalContext.current
+    val viewModel: LoginViewModel = viewModel(
+        factory = viewModelFactory {
+            initializer { LoginViewModel(TokenStorage(context)) }
+        }
+    )
     var passwordVisible by remember { mutableStateOf(false) }
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(viewModel.loginSuccess) {
@@ -241,6 +248,7 @@ fun LoginScreen(
         }
     }
 }
+
 // banner da tela de login
 @Composable
 fun LoginBannerCard(modifier: Modifier = Modifier) {
