@@ -1,4 +1,4 @@
-package com.renansilva235.controlador_habitos.data.remote.dto
+package com.renansilva235.controlador_habitos.data.remote.dto.response
 
 data class ErrorResponse(
     val status: Int,

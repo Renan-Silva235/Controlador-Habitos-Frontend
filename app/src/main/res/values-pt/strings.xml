@@ -1,7 +1,7 @@
 <resources>
     //Strings da tela de criar conta
     //labels
-    <string name="app_name">Controlador_Habitos</string>
+    <string name="app_name">Controlador Hábitos</string>
     <string name="back">Voltar</string>
     <string name="register_title">Criar Conta</string>
     <string name="name">Nome</string>
@@ -20,6 +20,11 @@
     <string name="verify_code_label">Verificar</string>
     <string name="did_not_receive_code">Não recebeu o código?</string>
     <string name="resend_code">Reenviar Código</string>
+    <string name="login_subtitle">Seu progresso começa por aqui.</string>
+    <string name="remember_me">Mantenha-me conectado</string>
+    <string name="logging_in">entrando...</string>
+    <string name="forgot_password">Esqueci minha senha</string>
+    <string name="no_account">Ainda não tenho conta?</string>
 
     //placeholders
     <string name="name_placeholder">Digite o seu nome</string>
@@ -43,6 +48,9 @@
     <string name="unknown_error">Erro desconhecido</string>
     <string name="network_error">Erro interno, Falha ao tentar se comunicar com o servidor.</string>
     <string name="internal_error_email">Não foi possível enviar o email. Tente Novamente.</string>
+    <string name="login_error">E-mail ou senha incorretos.</string>
+    <string name="too_many_login_attempts">Muitas tentativas incorretas. Tente novamente em 5 minutos.</string>
+
 
     //mensagens de campos obrigatórios
     <string name="name_required">Nome é obrigatório.</string>

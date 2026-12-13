@@ -1,9 +1,9 @@
 package com.renansilva235.controlador_habitos.data.remote.api
 
-import com.renansilva235.controlador_habitos.data.remote.dto.ApiResponse
-import com.renansilva235.controlador_habitos.data.remote.dto.RegisterRequest
-import com.renansilva235.controlador_habitos.data.remote.dto.ResendCodeRequest
-import com.renansilva235.controlador_habitos.data.remote.dto.VerifyEmailRequest
+import com.renansilva235.controlador_habitos.data.remote.dto.response.ApiResponse
+import com.renansilva235.controlador_habitos.data.remote.dto.request.RegisterRequest
+import com.renansilva235.controlador_habitos.data.remote.dto.request.ResendCodeRequest
+import com.renansilva235.controlador_habitos.data.remote.dto.request.VerifyEmailRequest
 import com.renansilva235.controlador_habitos.data.remote.retrofit.RetrofitInstance
 import retrofit2.http.Body
 import retrofit2.http.POST

@@ -1,7 +1,7 @@
 <resources>
     //Strings da tela de criar conta
     //labels
-    <string name="app_name">Habit Tracker</string>
+    <string name="app_name">Habit Controller</string>
     <string name="back">Back</string>
     <string name="register_title">Create Account</string>
     <string name="name">Name</string>
@@ -20,6 +20,11 @@
     <string name="verify_code_label">Verify</string>
     <string name="did_not_receive_code">Didn\'t receive the code?</string>
     <string name="resend_code">Resend Code</string>
+    <string name="login_subtitle">Your progress starts here.</string>
+    <string name="remember_me">Keep me signed in</string>
+    <string name="logging_in">signing in...</string>
+    <string name="forgot_password">Forgot my password</string>
+    <string name="no_account">Don\'t have an account yet?</string>
 
 
 
@@ -29,9 +34,11 @@
     <string name="password_placeholder">Enter your password</string>
     <string name="confirmPassword_placeholder">Confirm your password</string>
 
+
     //Mensagens personalizadas de sucesso da API
     <string name="register_success">Account Created Successfully</string>
     <string name="resend_code_success">Code resent</string>
+
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Name must contain between 3 and 100 characters and only letters and spaces.</string>
@@ -45,6 +52,8 @@
     <string name="unknown_error">Unknown error</string>
     <string name="network_error">Internal error. Failed to communicate with the server.</string>
     <string name="internal_error_email">Could not send email. Please try again.</string>
+    <string name="login_error">Incorrect email or password.</string>
+    <string name="too_many_login_attempts">Too many incorrect attempts. Try again in 5 minutes.</string>
 
 
     //mensagens de campos obrigatórios

@@ -7,7 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.renansilva235.controlador_habitos.data.remote.api.RegisterApi
-import com.renansilva235.controlador_habitos.data.remote.dto.RegisterRequest
+import com.renansilva235.controlador_habitos.data.remote.dto.request.RegisterRequest
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException

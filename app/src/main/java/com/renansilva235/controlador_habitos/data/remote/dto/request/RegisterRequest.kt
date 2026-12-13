@@ -1,4 +1,4 @@
-package com.renansilva235.controlador_habitos.data.remote.dto
+package com.renansilva235.controlador_habitos.data.remote.dto.request
 
 data class RegisterRequest(
     val name: String,

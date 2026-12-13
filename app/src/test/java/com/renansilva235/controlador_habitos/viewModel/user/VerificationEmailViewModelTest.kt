@@ -8,10 +8,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import com.renansilva235.controlador_habitos.R
-import com.renansilva235.controlador_habitos.data.remote.dto.ApiResponse
+import com.renansilva235.controlador_habitos.data.remote.dto.response.ApiResponse
 import com.renansilva235.controlador_habitos.utils.localization.StringValue
 import io.mockk.coEvery
-import io.mockk.coVerify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher

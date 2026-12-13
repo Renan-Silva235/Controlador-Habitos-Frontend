@@ -7,8 +7,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.renansilva235.controlador_habitos.R
 import com.renansilva235.controlador_habitos.data.remote.api.RegisterApi
-import com.renansilva235.controlador_habitos.data.remote.dto.ResendCodeRequest
-import com.renansilva235.controlador_habitos.data.remote.dto.VerifyEmailRequest
+import com.renansilva235.controlador_habitos.data.remote.dto.request.ResendCodeRequest
+import com.renansilva235.controlador_habitos.data.remote.dto.request.VerifyEmailRequest
 import com.renansilva235.controlador_habitos.utils.localization.StringValue
 import kotlinx.coroutines.launch
 import retrofit2.HttpException

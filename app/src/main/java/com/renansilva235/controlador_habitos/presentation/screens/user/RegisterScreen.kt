@@ -63,7 +63,8 @@ import com.renansilva235.controlador_habitos.presentation.components.FeedbackSna
 import com.renansilva235.controlador_habitos.utils.localization.StringValue
 @Composable
 fun RegisterScreen(
-    onNavigateToVerification: (String) -> Unit = {}
+    onNavigateToVerification: (String) -> Unit = {},
+    onNavigateToLogin: () -> Unit = {}
 ) {
     val viewModel: RegisterViewModel = viewModel()
     var passwordVisible by remember { mutableStateOf(false) }
@@ -111,7 +112,7 @@ fun RegisterScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
 
         ) {
-            BackButton()
+            BackButton(onNavigateToLogin)
 
             Text(
                 text = stringResource(R.string.register_title),
@@ -383,7 +384,7 @@ fun RegisterScreen(
                 text = stringResource(R.string.open),
                 color = colorResource(R.color.primary),
                 modifier = Modifier.clickable {
-
+                    onNavigateToLogin()
                 }.align(Alignment.CenterHorizontally),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
