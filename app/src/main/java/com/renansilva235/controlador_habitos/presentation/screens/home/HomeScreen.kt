@@ -180,18 +180,18 @@ fun HomeScreen(
                     }
                 }
 
+                viewModel.searchQuery.isNotBlank() && filteredHabits.isEmpty() -> {
+                    item {
+                        NoResultsCard(onClearSearch = { viewModel.clearSearch() })
+                    }
+                }
+
                 viewModel.habits.isEmpty() -> {
                     item {
                         EmptyHabitsCard(
                             onCreateHabit = onNavigateToCreateHabit,
                             onHowItWorks = onNavigateToHowItWorks
                         )
-                    }
-                }
-
-                filteredHabits.isEmpty() -> {
-                    item {
-                        NoResultsCard(onClearSearch = { viewModel.clearSearch() })
                     }
                 }
 
