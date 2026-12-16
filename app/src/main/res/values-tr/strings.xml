@@ -25,12 +25,28 @@
     <string name="logging_in">giriş yapılıyor...</string>
     <string name="forgot_password">Şifremi unuttum</string>
     <string name="no_account">Henüz hesabın yok mu?</string>
+    <string name="home_title">Alışkanlıkların</string>
+    <string name="sort_recent">En yeni</string>
+    <string name="sort_oldest">En eski</string>
+    <string name="sort_az">A\'dan Z\'ye</string>
+    <string name="sort_za">Z\'den A\'ya</string>
+    <string name="home_empty_title">Hoş geldin!</string>
+    <string name="home_empty_subtitle">Yolculuğuna başlayalım.</string>
+    <string name="home_empty_description">İlk alışkanlığını oluştur ve ilerlemeni takip etmeye başla.</string>
+    <string name="create_habit">Alışkanlık oluştur</string>
+    <string name="how_it_works">Nasıl çalışır?</string>
+    <string name="search_no_results">Alışkanlık bulunamadı. Başka bir isimle aramayı dene.</string>
+    <string name="clear_search">Aramayı temizle</string>
+    <string name="habit_menu_edit_name">Adı düzenle</string>
+    <string name="habit_menu_archive">Alışkanlığı arşivle</string>
+    <string name="habit_menu_close">Menüyü kapat</string>
 
     //placeholders
     <string name="name_placeholder">Adınızı girin</string>
     <string name="email_placeholder">E-posta adresinizi girin</string>
     <string name="password_placeholder">Şifrenizi girin</string>
     <string name="confirmPassword_placeholder">Şifrenizi tekrar girin</string>
+    <string name="search_habit_placeholder">Alışkanlık ara...</string>
 
     //Mensagens personalizadas de sucesso da API
     <string name="register_success">Hesap Başarıyla Oluşturuldu</string>

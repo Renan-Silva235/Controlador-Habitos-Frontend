@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.renansilva235.controlador_habitos.presentation.screens.auth.LoginScreen
+import com.renansilva235.controlador_habitos.presentation.screens.home.HomeScreen
 import com.renansilva235.controlador_habitos.presentation.screens.user.RegisterScreen
 import com.renansilva235.controlador_habitos.presentation.screens.user.VerificationEmailScreen
 
@@ -21,6 +22,11 @@ fun AppNavGraph() {
     ) {
         composable(route = AppRoute.Login.route) {
             LoginScreen(
+                onLoginSuccess = {
+                    navController.navigate(AppRoute.Home.route) {
+                        popUpTo(AppRoute.Login.route) { inclusive = true }
+                    }
+                },
                 onNavigateToVerification = { email ->
                     navController.navigate(AppRoute.VerificationEmail.createRoute(email))
                 },
@@ -37,6 +43,10 @@ fun AppNavGraph() {
                 },
                 onNavigateToLogin = { navController.popBackStack() }
             )
+        }
+
+        composable(route = AppRoute.Home.route) {
+            HomeScreen()
         }
 
         composable(

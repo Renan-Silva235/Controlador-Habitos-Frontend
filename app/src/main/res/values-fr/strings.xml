@@ -25,7 +25,21 @@
     <string name="logging_in">connexion...</string>
     <string name="forgot_password">Mot de passe oublié</string>
     <string name="no_account">Pas encore de compte ?</string>
-
+    <string name="home_title">Vos habitudes</string>
+    <string name="sort_recent">Plus récentes</string>
+    <string name="sort_oldest">Plus anciennes</string>
+    <string name="sort_az">A à Z</string>
+    <string name="sort_za">Z à A</string>
+    <string name="home_empty_title">Bienvenue !</string>
+    <string name="home_empty_subtitle">Commençons votre parcours.</string>
+    <string name="home_empty_description">Créez votre première habitude et commencez à suivre votre progression.</string>
+    <string name="create_habit">Créer une habitude</string>
+    <string name="how_it_works">Comment ça marche ?</string>
+    <string name="search_no_results">Aucune habitude trouvée. Essayez de chercher un autre nom.</string>
+    <string name="clear_search">Effacer la recherche</string>
+    <string name="habit_menu_edit_name">Modifier le nom</string>
+    <string name="habit_menu_archive">Archiver l\'habitude</string>
+    <string name="habit_menu_close">Fermer le menu</string>
 
 
     //placeholders
@@ -33,6 +47,7 @@
     <string name="email_placeholder">Saisissez votre adresse e-mail</string>
     <string name="password_placeholder">Saisissez votre mot de passe</string>
     <string name="confirmPassword_placeholder">Confirmez votre mot de passe</string>
+    <string name="search_habit_placeholder">Rechercher une habitude...</string>
 
     //Mensagens personalizadas de sucesso da API
     <string name="register_success">Compte créé avec succès</string>

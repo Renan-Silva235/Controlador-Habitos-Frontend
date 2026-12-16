@@ -25,12 +25,28 @@
     <string name="logging_in">entrando...</string>
     <string name="forgot_password">Esqueci minha senha</string>
     <string name="no_account">Ainda não tenho conta?</string>
+    <string name="home_title">Seus hábitos</string>
+    <string name="sort_recent">Mais recentes</string>
+    <string name="sort_oldest">Mais antigos</string>
+    <string name="sort_az">A a Z</string>
+    <string name="sort_za">Z a A</string>
+    <string name="home_empty_title">Bem-vindo!</string>
+    <string name="home_empty_subtitle">Vamos começar sua jornada.</string>
+    <string name="home_empty_description">Crie seu primeiro hábito e comece a acompanhar seu progresso.</string>
+    <string name="create_habit">Criar hábito</string>
+    <string name="how_it_works">Como funciona?</string>
+    <string name="search_no_results">Nenhum hábito encontrado. Tente buscar por outro nome.</string>
+    <string name="clear_search">Limpar busca</string>
+    <string name="habit_menu_edit_name">Editar nome</string>
+    <string name="habit_menu_archive">Arquivar hábito</string>
+    <string name="habit_menu_close">Fechar menu</string>
 
     //placeholders
     <string name="name_placeholder">Digite o seu nome</string>
     <string name="email_placeholder">Digite o seu e-mail</string>
     <string name="password_placeholder">Digite a sua Senha</string>
     <string name="confirmPassword_placeholder">Confirme a sua Senha</string>
+    <string name="search_habit_placeholder">Buscar hábito...</string>
 
     //Mensagens personalizadas de sucesso da API
     <string name="register_success">Conta Criada com Sucesso</string>
