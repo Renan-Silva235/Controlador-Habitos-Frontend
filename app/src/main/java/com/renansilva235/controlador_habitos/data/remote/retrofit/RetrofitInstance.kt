@@ -15,6 +15,7 @@ object RetrofitInstance{
     fun createAuthenticated(tokenStorage: TokenStorage): Retrofit {
         val client = OkHttpClient.Builder()
             .addInterceptor(AuthInterceptor(tokenStorage))
+            .authenticator(TokenAuthenticator(tokenStorage))
             .build()
 
         return Retrofit.Builder()

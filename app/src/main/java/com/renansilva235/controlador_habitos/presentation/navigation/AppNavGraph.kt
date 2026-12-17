@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.renansilva235.controlador_habitos.presentation.screens.auth.LoginScreen
+import com.renansilva235.controlador_habitos.presentation.screens.habit.create.CreateHabitScreen
 import com.renansilva235.controlador_habitos.presentation.screens.home.HomeScreen
 import com.renansilva235.controlador_habitos.presentation.screens.user.RegisterScreen
 import com.renansilva235.controlador_habitos.presentation.screens.user.VerificationEmailScreen
@@ -46,7 +47,18 @@ fun AppNavGraph() {
         }
 
         composable(route = AppRoute.Home.route) {
-            HomeScreen()
+            HomeScreen(
+                onNavigateToCreateHabit = {
+                    navController.navigate(AppRoute.CreateHabit.route)
+                }
+            )
+        }
+
+        composable(route = AppRoute.CreateHabit.route) {
+            CreateHabitScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onHabitCreated = { navController.popBackStack() }
+            )
         }
 
         composable(

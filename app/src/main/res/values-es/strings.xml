@@ -40,6 +40,13 @@
     <string name="habit_menu_edit_name">Editar nombre</string>
     <string name="habit_menu_archive">Archivar hábito</string>
     <string name="habit_menu_close">Cerrar menú</string>
+    <string name="create_habit_banner_title">Un paso a la vez.</string>
+    <string name="create_habit_banner_subtitle">Elige el hábito que quieres seguir.</string>
+    <string name="habit_name_label">Nombre del hábito</string>
+    <string name="habit_name_example">Ejemplo: Redes sociales</string>
+    <string name="habit_name_hint">De 1 a 100 caracteres.</string>
+    <string name="creating_habit">creando...</string>
+    <string name="cancel">Cancelar</string>
 
     //placeholders
     <string name="name_placeholder">Introduce tu nombre</string>
@@ -47,6 +54,7 @@
     <string name="password_placeholder">Introduce tu contraseña</string>
     <string name="confirmPassword_placeholder">Confirma tu contraseña</string>
     <string name="search_habit_placeholder">Buscar hábito...</string>
+    <string name="habit_name_placeholder">Cigarrillo</string>
 
     //Mensagens personalizadas de sucesso da API
     <string name="register_success">Cuenta creada con éxito</string>
@@ -66,6 +74,7 @@
     <string name="internal_error_email">No se pudo enviar el correo electrónico. Inténtalo de nuevo.</string>
     <string name="login_error">Correo o contraseña incorrectos.</string>
     <string name="too_many_login_attempts">Demasiados intentos incorrectos. Inténtalo de nuevo en 5 minutos.</string>
+    <string name="habit_name_error">El nombre del hábito debe tener entre 1 y 100 caracteres.</string>
 
     //mensagens de campos obrigatórios
     <string name="name_required">El nombre es obligatorio.</string>
