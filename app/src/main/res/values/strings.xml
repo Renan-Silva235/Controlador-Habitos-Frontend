@@ -64,6 +64,7 @@
     <string name="register_success">Account Created Successfully</string>
     <string name="resend_code_success">Code resent</string>
     <string name="habit_name_updated">Name updated. Your history was preserved.</string>
+    <string name="habit_created">Habit created. Your first record starts the streak.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Name must contain between 3 and 100 characters and only letters and spaces.</string>

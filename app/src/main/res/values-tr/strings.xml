@@ -64,6 +64,7 @@
     <string name="register_success">Hesap Başarıyla Oluşturuldu</string>
     <string name="resend_code_success">Kod yeniden gönderildi</string>
     <string name="habit_name_updated">Ad güncellendi. Geçmişin korundu.</string>
+    <string name="habit_created">Alışkanlık oluşturuldu. İlk kaydın seriyi başlatır.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Ad 3 ile 100 karakter arasında olmalı ve yalnızca harf ve boşluk içermelidir.</string>

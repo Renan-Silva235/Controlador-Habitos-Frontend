@@ -68,7 +68,7 @@ import com.renansilva235.controlador_habitos.data.remote.enums.HabitSortOrder
 import com.renansilva235.controlador_habitos.security.TokenStorage
 import com.renansilva235.controlador_habitos.utils.localization.StringValue
 import com.renansilva235.controlador_habitos.viewModel.home.HomeViewModel
-
+import kotlinx.coroutines.delay
 @Composable
 fun HomeScreen(
     onNavigateToCreateHabit: () -> Unit = {},
@@ -76,7 +76,9 @@ fun HomeScreen(
     onNavigateToSettings: () -> Unit = {},
     onNavigateToHowItWorks: () -> Unit = {},
     onEditHabit: (HabitResponse) -> Unit = {},
-    onArchiveHabit: (HabitResponse) -> Unit = {}
+    onArchiveHabit: (HabitResponse) -> Unit = {},
+    confirmationMessage: Int? = null,
+    onConfirmationShown: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val viewModel: HomeViewModel = viewModel(
@@ -89,6 +91,13 @@ fun HomeScreen(
 
     LaunchedEffect(Unit) {
         viewModel.loadHabits()
+    }
+
+    LaunchedEffect(confirmationMessage) {
+        if (confirmationMessage != null) {
+            delay(4000)
+            onConfirmationShown()
+        }
     }
 
     LaunchedEffect(viewModel.loadError) {
@@ -161,6 +170,12 @@ fun HomeScreen(
                 )
             }
 
+            confirmationMessage?.let { messageResId ->
+                item {
+                    HomeMessageBanner(message = stringResource(messageResId))
+                }
+            }
+
             if (viewModel.habits.isNotEmpty()) {
                 item {
                     SortOrderDropdown(
@@ -208,6 +223,36 @@ fun HomeScreen(
                 }
             }
         }
+    }
+}
+
+// faixa verde de confirmação (hábito criado, nome atualizado...)
+@Composable
+fun HomeMessageBanner(
+    message: String,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(colorResource(R.color.backgroundBannerColor))
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Icon(
+            imageVector = Icons.Default.Check,
+            contentDescription = null,
+            tint = colorResource(R.color.primary),
+            modifier = Modifier.size(18.dp)
+        )
+
+        Text(
+            text = message,
+            color = colorResource(R.color.primary),
+            fontSize = 14.sp
+        )
     }
 }
 

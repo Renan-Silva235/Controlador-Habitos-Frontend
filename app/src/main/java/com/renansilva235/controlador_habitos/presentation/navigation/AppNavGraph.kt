@@ -2,17 +2,22 @@ package com.renansilva235.controlador_habitos.presentation.navigation
 
 
 import androidx.compose.runtime.Composable // import puxa o Composable de fora
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.renansilva235.controlador_habitos.R
 import com.renansilva235.controlador_habitos.presentation.screens.auth.LoginScreen
 import com.renansilva235.controlador_habitos.presentation.screens.habit.create.CreateHabitScreen
 import com.renansilva235.controlador_habitos.presentation.screens.habit.edit.EditHabitScreen
 import com.renansilva235.controlador_habitos.presentation.screens.home.HomeScreen
 import com.renansilva235.controlador_habitos.presentation.screens.user.RegisterScreen
 import com.renansilva235.controlador_habitos.presentation.screens.user.VerificationEmailScreen
+
+private const val CONFIRMATION_MESSAGE_KEY = "confirmation_message"
 
 @Composable
 fun AppNavGraph() {
@@ -47,13 +52,21 @@ fun AppNavGraph() {
             )
         }
 
-        composable(route = AppRoute.Home.route) {
+        composable(route = AppRoute.Home.route) { backStackEntry ->
+            val confirmationMessage by backStackEntry.savedStateHandle
+                .getStateFlow<Int?>(CONFIRMATION_MESSAGE_KEY, null)
+                .collectAsState()
+
             HomeScreen(
                 onNavigateToCreateHabit = {
                     navController.navigate(AppRoute.CreateHabit.route)
                 },
                 onEditHabit = { habit ->
                     navController.navigate(AppRoute.EditHabit.createRoute(habit.id))
+                },
+                confirmationMessage = confirmationMessage,
+                onConfirmationShown = {
+                    backStackEntry.savedStateHandle[CONFIRMATION_MESSAGE_KEY] = null
                 }
             )
         }
@@ -61,7 +74,12 @@ fun AppNavGraph() {
         composable(route = AppRoute.CreateHabit.route) {
             CreateHabitScreen(
                 onNavigateBack = { navController.popBackStack() },
-                onHabitCreated = { navController.popBackStack() }
+                onHabitCreated = {
+                    navController.previousBackStackEntry
+                        ?.savedStateHandle
+                        ?.set(CONFIRMATION_MESSAGE_KEY, R.string.habit_created)
+                    navController.popBackStack()
+                }
             )
         }
 
@@ -75,7 +93,12 @@ fun AppNavGraph() {
             EditHabitScreen(
                 habitId = habitId,
                 onNavigateBack = { navController.popBackStack() },
-                onHabitUpdated = { navController.popBackStack() }
+                onHabitUpdated = {
+                    navController.previousBackStackEntry
+                        ?.savedStateHandle
+                        ?.set(CONFIRMATION_MESSAGE_KEY, R.string.habit_name_updated)
+                    navController.popBackStack()
+                }
             )
         }
 

@@ -64,6 +64,7 @@
     <string name="register_success">Conta Criada com Sucesso</string>
     <string name="resend_code_success">Código reenviado</string>
     <string name="habit_name_updated">Nome atualizado. Seu histórico foi preservado.</string>
+    <string name="habit_created">Hábito criado. Seu primeiro registro inicia a sequência.</string>
 
     //mensagens personalizadas de erros de cada campo
     <string name="name_error">O nome deve ter entre 3 a 100 caracteres e conter apenas letras e espaços.</string>

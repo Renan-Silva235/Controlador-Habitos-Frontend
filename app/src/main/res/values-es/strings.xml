@@ -64,6 +64,7 @@
     <string name="register_success">Cuenta creada con éxito</string>
     <string name="resend_code_success">Código reenviado</string>
     <string name="habit_name_updated">Nombre actualizado. Tu historial se conservó.</string>
+    <string name="habit_created">Hábito creado. Tu primer registro inicia la racha.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">El nombre debe tener entre 3 y 100 caracteres y contener solo letras y espacios.</string>
