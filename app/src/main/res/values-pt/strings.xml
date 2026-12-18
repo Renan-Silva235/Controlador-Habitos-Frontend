@@ -25,16 +25,51 @@
     <string name="logging_in">entrando...</string>
     <string name="forgot_password">Esqueci minha senha</string>
     <string name="no_account">Ainda não tenho conta?</string>
+    <string name="home_title">Seus hábitos</string>
+    <string name="sort_recent">Mais recentes</string>
+    <string name="sort_oldest">Mais antigos</string>
+    <string name="sort_az">A a Z</string>
+    <string name="sort_za">Z a A</string>
+    <string name="home_empty_title">Bem-vindo!</string>
+    <string name="home_empty_subtitle">Vamos começar sua jornada.</string>
+    <string name="home_empty_description">Crie seu primeiro hábito e comece a acompanhar seu progresso.</string>
+    <string name="create_habit">Criar hábito</string>
+    <string name="how_it_works">Como funciona?</string>
+    <string name="search_no_results">Nenhum hábito encontrado. Tente buscar por outro nome.</string>
+    <string name="clear_search">Limpar busca</string>
+    <string name="habit_menu_edit_name">Editar nome</string>
+    <string name="habit_menu_archive">Arquivar hábito</string>
+    <string name="habit_menu_close">Fechar menu</string>
+    <string name="create_habit_banner_title">Um passo de cada vez.</string>
+    <string name="create_habit_banner_subtitle">Escolha o hábito que deseja acompanhar.</string>
+    <string name="habit_name_label">Nome do hábito</string>
+    <string name="habit_name_example">Exemplo: Redes sociais</string>
+    <string name="habit_name_hint">De 1 a 100 caracteres.</string>
+    <string name="creating_habit">criando...</string>
+    <string name="cancel">Cancelar</string>
+    <string name="edit_habit">Editar hábito</string>
+    <string name="edit_habit_hint">Somente o nome será alterado. Os registros e as sequências permanecem iguais.</string>
+    <string name="save">Salvar</string>
+    <string name="saving">salvando...</string>
+    <string name="archive_habit_title">Arquivar hábito?</string>
+    <string name="archive_habit_message">O hábito ficará disponível em Hábitos Arquivados e não poderá receber novos registros enquanto estiver arquivado.</string>
+    <string name="archive_habit_note">Seu histórico e suas estatísticas serão preservados.</string>
+    <string name="archive_button">Arquivar</string>
 
     //placeholders
     <string name="name_placeholder">Digite o seu nome</string>
     <string name="email_placeholder">Digite o seu e-mail</string>
     <string name="password_placeholder">Digite a sua Senha</string>
     <string name="confirmPassword_placeholder">Confirme a sua Senha</string>
+    <string name="search_habit_placeholder">Buscar hábito...</string>
+    <string name="habit_name_placeholder">Cigarro</string>
 
     //Mensagens personalizadas de sucesso da API
     <string name="register_success">Conta Criada com Sucesso</string>
     <string name="resend_code_success">Código reenviado</string>
+    <string name="habit_name_updated">Nome atualizado. Seu histórico foi preservado.</string>
+    <string name="habit_created">Hábito criado. Seu primeiro registro inicia a sequência.</string>
+    <string name="habit_archived">%1$s foi arquivado.</string>
 
     //mensagens personalizadas de erros de cada campo
     <string name="name_error">O nome deve ter entre 3 a 100 caracteres e conter apenas letras e espaços.</string>
@@ -50,7 +85,7 @@
     <string name="internal_error_email">Não foi possível enviar o email. Tente Novamente.</string>
     <string name="login_error">E-mail ou senha incorretos.</string>
     <string name="too_many_login_attempts">Muitas tentativas incorretas. Tente novamente em 5 minutos.</string>
-
+    <string name="habit_name_error">O nome do hábito deve ter entre 1 e 100 caracteres.</string>
 
     //mensagens de campos obrigatórios
     <string name="name_required">Nome é obrigatório.</string>

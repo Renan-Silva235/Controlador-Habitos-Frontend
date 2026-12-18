@@ -25,20 +25,51 @@
     <string name="logging_in">signing in...</string>
     <string name="forgot_password">Forgot my password</string>
     <string name="no_account">Don\'t have an account yet?</string>
-
-
+    <string name="home_title">Your habits</string>
+    <string name="sort_recent">Most recent</string>
+    <string name="sort_oldest">Oldest</string>
+    <string name="sort_az">A to Z</string>
+    <string name="sort_za">Z to A</string>
+    <string name="home_empty_title">Welcome!</string>
+    <string name="home_empty_subtitle">Let\'s start your journey.</string>
+    <string name="home_empty_description">Create your first habit and start tracking your progress.</string>
+    <string name="create_habit">Create habit</string>
+    <string name="how_it_works">How does it work?</string>
+    <string name="search_no_results">No habit found. Try searching for another name.</string>
+    <string name="clear_search">Clear search</string>
+    <string name="habit_menu_edit_name">Edit name</string>
+    <string name="habit_menu_archive">Archive habit</string>
+    <string name="habit_menu_close">Close menu</string>
+    <string name="create_habit_banner_title">One step at a time.</string>
+    <string name="create_habit_banner_subtitle">Choose the habit you want to track.</string>
+    <string name="habit_name_label">Habit name</string>
+    <string name="habit_name_example">Example: Social media</string>
+    <string name="habit_name_hint">From 1 to 100 characters.</string>
+    <string name="creating_habit">creating...</string>
+    <string name="cancel">Cancel</string>
+    <string name="edit_habit">Edit habit</string>
+    <string name="edit_habit_hint">Only the name will be changed. Your records and streaks stay the same.</string>
+    <string name="save">Save</string>
+    <string name="saving">saving...</string>
+    <string name="archive_habit_title">Archive habit?</string>
+    <string name="archive_habit_message">The habit will be available in Archived habits and won\'t be able to receive new records while archived.</string>
+    <string name="archive_habit_note">Your history and statistics will be preserved.</string>
+    <string name="archive_button">Archive</string>
 
     <!-- Placeholders -->
     <string name="name_placeholder">Enter your name</string>
     <string name="email_placeholder">Enter your email</string>
     <string name="password_placeholder">Enter your password</string>
     <string name="confirmPassword_placeholder">Confirm your password</string>
-
+    <string name="search_habit_placeholder">Search habit...</string>
+    <string name="habit_name_placeholder">Smoking</string>
 
     //Mensagens personalizadas de sucesso da API
     <string name="register_success">Account Created Successfully</string>
     <string name="resend_code_success">Code resent</string>
-
+    <string name="habit_name_updated">Name updated. Your history was preserved.</string>
+    <string name="habit_created">Habit created. Your first record starts the streak.</string>
+    <string name="habit_archived">%1$s was archived.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Name must contain between 3 and 100 characters and only letters and spaces.</string>
@@ -54,7 +85,7 @@
     <string name="internal_error_email">Could not send email. Please try again.</string>
     <string name="login_error">Incorrect email or password.</string>
     <string name="too_many_login_attempts">Too many incorrect attempts. Try again in 5 minutes.</string>
-
+    <string name="habit_name_error">Habit name must have between 1 and 100 characters.</string>
 
     //mensagens de campos obrigatórios
     <string name="name_required">Name is required.</string>
