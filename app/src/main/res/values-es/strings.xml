@@ -47,6 +47,10 @@
     <string name="habit_name_hint">De 1 a 100 caracteres.</string>
     <string name="creating_habit">creando...</string>
     <string name="cancel">Cancelar</string>
+    <string name="edit_habit">Editar hábito</string>
+    <string name="edit_habit_hint">Solo se cambiará el nombre. Tus registros y rachas permanecen iguales.</string>
+    <string name="save">Guardar</string>
+    <string name="saving">guardando...</string>
 
     //placeholders
     <string name="name_placeholder">Introduce tu nombre</string>
@@ -59,6 +63,7 @@
     //Mensagens personalizadas de sucesso da API
     <string name="register_success">Cuenta creada con éxito</string>
     <string name="resend_code_success">Código reenviado</string>
+    <string name="habit_name_updated">Nombre actualizado. Tu historial se conservó.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">El nombre debe tener entre 3 y 100 caracteres y contener solo letras y espacios.</string>

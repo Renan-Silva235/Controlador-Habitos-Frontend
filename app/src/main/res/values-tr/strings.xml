@@ -47,6 +47,10 @@
     <string name="habit_name_hint">1 ile 100 karakter arasında.</string>
     <string name="creating_habit">oluşturuluyor...</string>
     <string name="cancel">İptal</string>
+    <string name="edit_habit">Alışkanlığı düzenle</string>
+    <string name="edit_habit_hint">Yalnızca ad değiştirilecek. Kayıtların ve serilerin aynı kalır.</string>
+    <string name="save">Kaydet</string>
+    <string name="saving">kaydediliyor...</string>
 
     //placeholders
     <string name="name_placeholder">Adınızı girin</string>
@@ -59,6 +63,7 @@
     //Mensagens personalizadas de sucesso da API
     <string name="register_success">Hesap Başarıyla Oluşturuldu</string>
     <string name="resend_code_success">Kod yeniden gönderildi</string>
+    <string name="habit_name_updated">Ad güncellendi. Geçmişin korundu.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Ad 3 ile 100 karakter arasında olmalı ve yalnızca harf ve boşluk içermelidir.</string>

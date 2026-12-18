@@ -47,6 +47,10 @@
     <string name="habit_name_hint">From 1 to 100 characters.</string>
     <string name="creating_habit">creating...</string>
     <string name="cancel">Cancel</string>
+    <string name="edit_habit">Edit habit</string>
+    <string name="edit_habit_hint">Only the name will be changed. Your records and streaks stay the same.</string>
+    <string name="save">Save</string>
+    <string name="saving">saving...</string>
 
     <!-- Placeholders -->
     <string name="name_placeholder">Enter your name</string>
@@ -59,7 +63,7 @@
     //Mensagens personalizadas de sucesso da API
     <string name="register_success">Account Created Successfully</string>
     <string name="resend_code_success">Code resent</string>
-
+    <string name="habit_name_updated">Name updated. Your history was preserved.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Name must contain between 3 and 100 characters and only letters and spaces.</string>

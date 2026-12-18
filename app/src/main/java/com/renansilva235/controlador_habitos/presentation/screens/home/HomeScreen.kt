@@ -74,7 +74,9 @@ fun HomeScreen(
     onNavigateToCreateHabit: () -> Unit = {},
     onNavigateToProfile: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
-    onNavigateToHowItWorks: () -> Unit = {}
+    onNavigateToHowItWorks: () -> Unit = {},
+    onEditHabit: (HabitResponse) -> Unit = {},
+    onArchiveHabit: (HabitResponse) -> Unit = {}
 ) {
     val context = LocalContext.current
     val viewModel: HomeViewModel = viewModel(
@@ -199,7 +201,8 @@ fun HomeScreen(
                     items(filteredHabits, key = { it.id }) { habit ->
                         HabitCard(
                             habit = habit,
-                            onMenuClick = {}
+                            onEditName = { onEditHabit(habit) },
+                            onArchive = { onArchiveHabit(habit) }
                         )
                     }
                 }
@@ -208,7 +211,6 @@ fun HomeScreen(
     }
 }
 
-// cabeçalho da Home
 @Composable
 fun HomeHeader(
     onNavigateToProfile: () -> Unit,
@@ -303,13 +305,15 @@ private fun sortOrderLabel(order: HabitSortOrder): Int {
     }
 }
 
-// card de um hábito na lista
 @Composable
 fun HabitCard(
     habit: HabitResponse,
-    onMenuClick: () -> Unit,
+    onEditName: () -> Unit,
+    onArchive: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var menuExpanded by remember { mutableStateOf(false) }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -347,12 +351,48 @@ fun HabitCard(
             color = colorResource(R.color.second)
         )
 
-        IconButton(onClick = { onMenuClick() }) {
-            Icon(
-                imageVector = Icons.Default.MoreVert,
-                contentDescription = null,
-                tint = colorResource(R.color.primary)
-            )
+        Box {
+            IconButton(onClick = { menuExpanded = true }) {
+                Icon(
+                    imageVector = Icons.Default.MoreVert,
+                    contentDescription = null,
+                    tint = colorResource(R.color.primary)
+                )
+            }
+
+            DropdownMenu(
+                expanded = menuExpanded,
+                onDismissRequest = { menuExpanded = false },
+                modifier = Modifier.background(Color.White)
+            ) {
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = stringResource(R.string.habit_menu_edit_name),
+                            color = colorResource(R.color.primary),
+                            fontWeight = FontWeight.Bold
+                        )
+                    },
+                    onClick = {
+                        menuExpanded = false
+                        onEditName()
+                    }
+                )
+
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = stringResource(R.string.habit_menu_archive),
+                            color = colorResource(R.color.primary),
+                            fontWeight = FontWeight.Bold
+                        )
+                    },
+                    onClick = {
+                        menuExpanded = false
+                        onArchive()
+                    }
+                )
+            }
         }
     }
 }
