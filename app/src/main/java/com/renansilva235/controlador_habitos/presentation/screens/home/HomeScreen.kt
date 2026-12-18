@@ -76,7 +76,6 @@ fun HomeScreen(
     onNavigateToSettings: () -> Unit = {},
     onNavigateToHowItWorks: () -> Unit = {},
     onEditHabit: (HabitResponse) -> Unit = {},
-    onArchiveHabit: (HabitResponse) -> Unit = {},
     confirmationMessage: Int? = null,
     onConfirmationShown: () -> Unit = {}
 ) {
@@ -88,6 +87,7 @@ fun HomeScreen(
     )
     val snackbarHostState = remember { SnackbarHostState() }
     val filteredHabits = viewModel.filteredHabits
+    var habitToArchive by remember { mutableStateOf<HabitResponse?>(null) }
 
     LaunchedEffect(Unit) {
         viewModel.loadHabits()
@@ -100,12 +100,38 @@ fun HomeScreen(
         }
     }
 
+    LaunchedEffect(viewModel.archivedHabitName) {
+        if (viewModel.archivedHabitName != null) {
+            delay(4000)
+            viewModel.clearArchivedMessage()
+        }
+    }
+
     LaunchedEffect(viewModel.loadError) {
         if (viewModel.loadError != StringValue.Empty) {
             snackbarHostState.showSnackbar(
                 message = viewModel.loadError.asString(context)
             )
         }
+    }
+
+    LaunchedEffect(viewModel.archiveError) {
+        if (viewModel.archiveError != StringValue.Empty) {
+            snackbarHostState.showSnackbar(
+                message = viewModel.archiveError.asString(context)
+            )
+        }
+    }
+
+    habitToArchive?.let { habit ->
+        ArchiveHabitDialog(
+            onConfirm = {
+                viewModel.archiveHabit(habit)
+                habitToArchive = null
+            },
+            onDismiss = { habitToArchive = null },
+            isLoading = viewModel.isArchiving
+        )
     }
 
     Scaffold(
@@ -176,6 +202,14 @@ fun HomeScreen(
                 }
             }
 
+            viewModel.archivedHabitName?.let { habitName ->
+                item {
+                    HomeMessageBanner(
+                        message = stringResource(R.string.habit_archived, habitName)
+                    )
+                }
+            }
+
             if (viewModel.habits.isNotEmpty()) {
                 item {
                     SortOrderDropdown(
@@ -217,7 +251,7 @@ fun HomeScreen(
                         HabitCard(
                             habit = habit,
                             onEditName = { onEditHabit(habit) },
-                            onArchive = { onArchiveHabit(habit) }
+                            onArchive = { habitToArchive = habit }
                         )
                     }
                 }

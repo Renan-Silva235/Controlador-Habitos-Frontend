@@ -51,6 +51,10 @@
     <string name="edit_habit_hint">Yalnızca ad değiştirilecek. Kayıtların ve serilerin aynı kalır.</string>
     <string name="save">Kaydet</string>
     <string name="saving">kaydediliyor...</string>
+    <string name="archive_habit_title">Alışkanlık arşivlensin mi?</string>
+    <string name="archive_habit_message">Alışkanlık Arşivlenen alışkanlıklar bölümünde yer alacak ve arşivdeyken yeni kayıt alamayacak.</string>
+    <string name="archive_habit_note">Geçmişin ve istatistiklerin korunacak.</string>
+    <string name="archive_button">Arşivle</string>
 
     //placeholders
     <string name="name_placeholder">Adınızı girin</string>
@@ -65,6 +69,7 @@
     <string name="resend_code_success">Kod yeniden gönderildi</string>
     <string name="habit_name_updated">Ad güncellendi. Geçmişin korundu.</string>
     <string name="habit_created">Alışkanlık oluşturuldu. İlk kaydın seriyi başlatır.</string>
+    <string name="habit_archived">%1$s arşivlendi.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Ad 3 ile 100 karakter arasında olmalı ve yalnızca harf ve boşluk içermelidir.</string>

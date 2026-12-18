@@ -20,6 +20,7 @@ import okhttp3.ResponseBody
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -68,6 +69,13 @@ class HomeViewModelTest {
         assertEquals(expected, (error as StringValue.StringResource).resId)
     }
 
+    private fun assertArchiveErrorResId(expected: Int) {
+        val error = viewModel.archiveError
+        assertTrue(error is StringValue.StringResource)
+        assertEquals(expected, (error as StringValue.StringResource).resId)
+    }
+
+
     @Test
     fun `initial state should be empty`() {
         assertTrue(viewModel.habits.isEmpty())
@@ -75,6 +83,9 @@ class HomeViewModelTest {
         assertEquals(HabitSortOrder.RECENT, viewModel.sortOrder)
         assertFalse(viewModel.isLoading)
         assertEquals(StringValue.Empty, viewModel.loadError)
+        assertFalse(viewModel.isArchiving)
+        assertNull(viewModel.archivedHabitName)
+        assertEquals(StringValue.Empty, viewModel.archiveError)
     }
 
     @Test
@@ -185,5 +196,74 @@ class HomeViewModelTest {
         viewModel.clearSearch()
 
         assertEquals("", viewModel.searchQuery)
+    }
+
+    @Test
+    fun `archiveHabit with success should remove habit from list and set archived name`() = runTest(testDispatcher) {
+        coEvery { habitApi.list(any()) } returns habits
+        coEvery { habitApi.archive(any()) } returns habits[1].copy(archived = true)
+        viewModel.loadHabits()
+        advanceUntilIdle()
+
+        viewModel.archiveHabit(habits[1])
+        advanceUntilIdle()
+
+        assertEquals(listOf(habits[0], habits[2]), viewModel.habits)
+        assertEquals("Cigarro", viewModel.archivedHabitName)
+        assertFalse(viewModel.isArchiving)
+        assertEquals(StringValue.Empty, viewModel.archiveError)
+    }
+
+    @Test
+    fun `archiveHabit should call api with the habit id`() = runTest(testDispatcher) {
+        coEvery { habitApi.archive(any()) } returns habits[0].copy(archived = true)
+
+        viewModel.archiveHabit(habits[0])
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { habitApi.archive("1") }
+    }
+
+    @Test
+    fun `archiveHabit with http error should keep list and set unknown error`() = runTest(testDispatcher) {
+        coEvery { habitApi.list(any()) } returns habits
+        coEvery { habitApi.archive(any()) } throws httpError()
+        viewModel.loadHabits()
+        advanceUntilIdle()
+
+        viewModel.archiveHabit(habits[1])
+        advanceUntilIdle()
+
+        assertEquals(habits, viewModel.habits)
+        assertNull(viewModel.archivedHabitName)
+        assertFalse(viewModel.isArchiving)
+        assertArchiveErrorResId(R.string.unknown_error)
+    }
+
+    @Test
+    fun `archiveHabit with network error should keep list and set network error`() = runTest(testDispatcher) {
+        coEvery { habitApi.list(any()) } returns habits
+        coEvery { habitApi.archive(any()) } throws IOException()
+        viewModel.loadHabits()
+        advanceUntilIdle()
+
+        viewModel.archiveHabit(habits[1])
+        advanceUntilIdle()
+
+        assertEquals(habits, viewModel.habits)
+        assertNull(viewModel.archivedHabitName)
+        assertFalse(viewModel.isArchiving)
+        assertArchiveErrorResId(R.string.network_error)
+    }
+
+    @Test
+    fun `clearArchivedMessage should reset archived habit name`() = runTest(testDispatcher) {
+        coEvery { habitApi.archive(any()) } returns habits[0].copy(archived = true)
+        viewModel.archiveHabit(habits[0])
+        advanceUntilIdle()
+
+        viewModel.clearArchivedMessage()
+
+        assertNull(viewModel.archivedHabitName)
     }
 }

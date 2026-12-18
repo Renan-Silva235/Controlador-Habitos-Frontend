@@ -24,6 +24,10 @@ class HomeViewModel(
     var isLoading by mutableStateOf(false)
     var loadError by mutableStateOf<StringValue>(StringValue.Empty)
 
+    var isArchiving by mutableStateOf(false)
+    var archivedHabitName by mutableStateOf<String?>(null)
+    var archiveError by mutableStateOf<StringValue>(StringValue.Empty)
+
     val filteredHabits: List<HabitResponse>
         get() = habits.filter { habit ->
             habit.name.contains(searchQuery.trim(), ignoreCase = true)
@@ -53,5 +57,29 @@ class HomeViewModel(
 
     fun clearSearch() {
         searchQuery = ""
+    }
+
+    fun archiveHabit(habit: HabitResponse) {
+        viewModelScope.launch {
+            isArchiving = true
+            archivedHabitName = null
+            archiveError = StringValue.Empty
+
+            try {
+                habitApi.archive(habit.id)
+                habits = habits.filter { it.id != habit.id }
+                archivedHabitName = habit.name
+            } catch (error: HttpException) {
+                archiveError = StringValue.StringResource(R.string.unknown_error)
+            } catch (error: IOException) {
+                archiveError = StringValue.StringResource(R.string.network_error)
+            } finally {
+                isArchiving = false
+            }
+        }
+    }
+
+    fun clearArchivedMessage() {
+        archivedHabitName = null
     }
 }

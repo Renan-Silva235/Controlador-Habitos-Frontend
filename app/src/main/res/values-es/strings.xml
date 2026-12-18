@@ -51,6 +51,10 @@
     <string name="edit_habit_hint">Solo se cambiará el nombre. Tus registros y rachas permanecen iguales.</string>
     <string name="save">Guardar</string>
     <string name="saving">guardando...</string>
+    <string name="archive_habit_title">¿Archivar hábito?</string>
+    <string name="archive_habit_message">El hábito estará disponible en Hábitos archivados y no podrá recibir nuevos registros mientras esté archivado.</string>
+    <string name="archive_habit_note">Tu historial y tus estadísticas se conservarán.</string>
+    <string name="archive_button">Archivar</string>
 
     //placeholders
     <string name="name_placeholder">Introduce tu nombre</string>
@@ -65,6 +69,7 @@
     <string name="resend_code_success">Código reenviado</string>
     <string name="habit_name_updated">Nombre actualizado. Tu historial se conservó.</string>
     <string name="habit_created">Hábito creado. Tu primer registro inicia la racha.</string>
+    <string name="habit_archived">%1$s fue archivado.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">El nombre debe tener entre 3 y 100 caracteres y contener solo letras y espacios.</string>

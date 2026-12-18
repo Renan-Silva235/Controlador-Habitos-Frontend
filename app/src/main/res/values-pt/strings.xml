@@ -51,6 +51,10 @@
     <string name="edit_habit_hint">Somente o nome será alterado. Os registros e as sequências permanecem iguais.</string>
     <string name="save">Salvar</string>
     <string name="saving">salvando...</string>
+    <string name="archive_habit_title">Arquivar hábito?</string>
+    <string name="archive_habit_message">O hábito ficará disponível em Hábitos Arquivados e não poderá receber novos registros enquanto estiver arquivado.</string>
+    <string name="archive_habit_note">Seu histórico e suas estatísticas serão preservados.</string>
+    <string name="archive_button">Arquivar</string>
 
     //placeholders
     <string name="name_placeholder">Digite o seu nome</string>
@@ -65,6 +69,7 @@
     <string name="resend_code_success">Código reenviado</string>
     <string name="habit_name_updated">Nome atualizado. Seu histórico foi preservado.</string>
     <string name="habit_created">Hábito criado. Seu primeiro registro inicia a sequência.</string>
+    <string name="habit_archived">%1$s foi arquivado.</string>
 
     //mensagens personalizadas de erros de cada campo
     <string name="name_error">O nome deve ter entre 3 a 100 caracteres e conter apenas letras e espaços.</string>

@@ -51,6 +51,10 @@
     <string name="edit_habit_hint">Seul le nom sera modifié. Vos enregistrements et séries restent identiques.</string>
     <string name="save">Enregistrer</string>
     <string name="saving">enregistrement...</string>
+    <string name="archive_habit_title">Archiver l\'habitude ?</string>
+    <string name="archive_habit_message">L\'habitude sera disponible dans Habitudes archivées et ne pourra pas recevoir de nouveaux enregistrements tant qu\'elle sera archivée.</string>
+    <string name="archive_habit_note">Votre historique et vos statistiques seront conservés.</string>
+    <string name="archive_button">Archiver</string>
 
     //placeholders
     <string name="name_placeholder">Saisissez votre nom</string>
@@ -65,6 +69,7 @@
     <string name="resend_code_success">Code renvoyé</string>
     <string name="habit_name_updated">Nom mis à jour. Votre historique a été conservé.</string>
     <string name="habit_created">Habitude créée. Votre premier enregistrement lance la série.</string>
+    <string name="habit_archived">%1$s a été archivée.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Le nom doit contenir entre 3 et 100 caractères et uniquement des lettres et des espaces.</string>

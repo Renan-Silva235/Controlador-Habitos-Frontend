@@ -51,6 +51,10 @@
     <string name="edit_habit_hint">Only the name will be changed. Your records and streaks stay the same.</string>
     <string name="save">Save</string>
     <string name="saving">saving...</string>
+    <string name="archive_habit_title">Archive habit?</string>
+    <string name="archive_habit_message">The habit will be available in Archived habits and won\'t be able to receive new records while archived.</string>
+    <string name="archive_habit_note">Your history and statistics will be preserved.</string>
+    <string name="archive_button">Archive</string>
 
     <!-- Placeholders -->
     <string name="name_placeholder">Enter your name</string>
@@ -65,6 +69,7 @@
     <string name="resend_code_success">Code resent</string>
     <string name="habit_name_updated">Name updated. Your history was preserved.</string>
     <string name="habit_created">Habit created. Your first record starts the streak.</string>
+    <string name="habit_archived">%1$s was archived.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Name must contain between 3 and 100 characters and only letters and spaces.</string>
