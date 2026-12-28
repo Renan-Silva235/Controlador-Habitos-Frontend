@@ -73,6 +73,16 @@
     <string name="month_picker_title">Month and year</string>
     <string name="month_picker_history_since">History since %1$s</string>
     <string name="month_picker_future_unavailable">Future months are not available.</string>
+    <string name="statistics_title">Statistics</string>
+    <string name="statistics_summary_title">Overall summary</string>
+    <string name="statistics_since">Since %1$s</string>
+    <string name="statistics_calm">Calm</string>
+    <string name="statistics_struggle">Difficulty</string>
+    <string name="statistics_weekly_title">Weekly evolution</string>
+    <string name="statistics_monthly_title">Monthly evolution</string>
+    <string name="statistics_empty">No records yet. Your progress will appear here after the first record.</string>
+    <string name="statistics_color_hint">Each color represents a type of record.</string>
+    <string name="statistics_month_summary">%1$d calm · %2$d difficulty · %3$d relapse</string>
 
     <!-- Placeholders -->
     <string name="name_placeholder">Enter your name</string>

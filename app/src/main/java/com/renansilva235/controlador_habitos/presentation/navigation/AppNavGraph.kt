@@ -16,6 +16,7 @@ import com.renansilva235.controlador_habitos.presentation.screens.habit.detail.H
 import com.renansilva235.controlador_habitos.presentation.screens.habit.detail.MonthPickerScreen
 import com.renansilva235.controlador_habitos.presentation.screens.habit.edit.EditHabitScreen
 import com.renansilva235.controlador_habitos.presentation.screens.home.HomeScreen
+import com.renansilva235.controlador_habitos.presentation.screens.statistics.StatisticsScreen
 import com.renansilva235.controlador_habitos.presentation.screens.user.RegisterScreen
 import com.renansilva235.controlador_habitos.presentation.screens.user.VerificationEmailScreen
 import java.time.YearMonth
@@ -123,6 +124,9 @@ fun AppNavGraph() {
             HabitDetailScreen(
                 habitId = habitId,
                 onBack = { navController.popBackStack() },
+                onNavigateToStatistics = {
+                    navController.navigate(AppRoute.Statistics.createRoute(habitId))
+                },
                 onNavigateToMonthPicker = { firstMonth, selectedMonth ->
                     navController.navigate(
                         AppRoute.MonthPicker.createRoute(
@@ -159,6 +163,19 @@ fun AppNavGraph() {
                         ?.set(PICKED_MONTH_KEY, month.toString())
                     navController.popBackStack()
                 },
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(
+            route = AppRoute.Statistics.route,
+            arguments = listOf(
+                navArgument("habitId") { type = NavType.StringType }
+            )
+        ) { backStackEntry ->
+            val habitId = backStackEntry.arguments?.getString("habitId") ?: ""
+            StatisticsScreen(
+                habitId = habitId,
                 onBack = { navController.popBackStack() }
             )
         }

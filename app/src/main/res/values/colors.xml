@@ -16,4 +16,7 @@
 
     <color name="calendar_future_text">#BAC4C1</color>
     <color name="calendar_arrow_disabled">#D1D7D4</color>
+
+    <color name="chart_struggle">#D9A633</color>
+    <color name="chart_relapse">#D6636C</color>
 </resources>

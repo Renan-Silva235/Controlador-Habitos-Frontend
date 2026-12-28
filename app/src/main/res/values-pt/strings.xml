@@ -73,6 +73,16 @@
     <string name="month_picker_title">Mês e ano</string>
     <string name="month_picker_history_since">Histórico desde %1$s</string>
     <string name="month_picker_future_unavailable">Meses futuros não estão disponíveis.</string>
+    <string name="statistics_title">Estatísticas</string>
+    <string name="statistics_summary_title">Resumo geral</string>
+    <string name="statistics_since">Desde %1$s</string>
+    <string name="statistics_calm">Tranquilos</string>
+    <string name="statistics_struggle">Dificuldade</string>
+    <string name="statistics_weekly_title">Evolução semanal</string>
+    <string name="statistics_monthly_title">Evolução mensal</string>
+    <string name="statistics_empty">Ainda não há registros. Sua evolução aparecerá aqui após o primeiro registro.</string>
+    <string name="statistics_color_hint">Cada cor representa um tipo de registro.</string>
+    <string name="statistics_month_summary">%1$d tranquilo · %2$d dificuldade · %3$d recaída</string>
 
     //placeholders
     <string name="name_placeholder">Digite o seu nome</string>
