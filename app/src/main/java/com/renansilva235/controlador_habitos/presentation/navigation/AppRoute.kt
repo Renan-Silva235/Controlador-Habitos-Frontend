@@ -15,6 +15,11 @@ sealed class AppRoute(val route: String){
             return  "habit_detail/${Uri.encode(habitId)}"
         }
     }
+    data object MonthPicker : AppRoute("month_picker/{firstMonth}/{selectedMonth}"){
+        fun createRoute(firstMonth: String, selectedMonth: String) : String{
+            return  "month_picker/${Uri.encode(firstMonth)}/${Uri.encode(selectedMonth)}"
+        }
+    }
     data object VerificationEmail : AppRoute("verification_email/{email}"){
         fun createRoute(email: String) : String{
             return  "verification_email/${Uri.encode(email)}"

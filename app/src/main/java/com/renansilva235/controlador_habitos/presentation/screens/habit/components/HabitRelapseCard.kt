@@ -33,13 +33,13 @@ fun HabitRelapseCard(
             .background(Color.White, RoundedCornerShape(16.dp))
             .padding(horizontal = 14.dp, vertical = 12.dp)
     ) {
+        Spacer(modifier = Modifier.height(24.dp))
         Text(
             text = value,
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
             color = colorResource(R.color.status_relapse_text)
         )
-        Spacer(modifier = Modifier.height(6.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier

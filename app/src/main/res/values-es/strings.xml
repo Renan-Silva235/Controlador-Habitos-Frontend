@@ -70,6 +70,9 @@
     <string name="daily_log_option_calm">Resistí con tranquilidad</string>
     <string name="daily_log_option_struggle">Resistí, pero tuve dificultad</string>
     <string name="daily_log_option_relapse">Tuve una recaída</string>
+    <string name="month_picker_title">Mes y año</string>
+    <string name="month_picker_history_since">Historial desde %1$s</string>
+    <string name="month_picker_future_unavailable">Los meses futuros no están disponibles.</string>
 
     //placeholders
     <string name="name_placeholder">Introduce tu nombre</string>

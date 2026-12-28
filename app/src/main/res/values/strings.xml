@@ -70,6 +70,9 @@
     <string name="daily_log_option_calm">I resisted calmly</string>
     <string name="daily_log_option_struggle">I resisted, but had difficulty</string>
     <string name="daily_log_option_relapse">I had a relapse</string>
+    <string name="month_picker_title">Month and year</string>
+    <string name="month_picker_history_since">History since %1$s</string>
+    <string name="month_picker_future_unavailable">Future months are not available.</string>
 
     <!-- Placeholders -->
     <string name="name_placeholder">Enter your name</string>

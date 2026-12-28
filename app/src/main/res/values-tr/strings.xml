@@ -70,6 +70,9 @@
     <string name="daily_log_option_calm">Sakinlikle direndim</string>
     <string name="daily_log_option_struggle">Direndim ama zorlandım</string>
     <string name="daily_log_option_relapse">Nüks yaşadım</string>
+    <string name="month_picker_title">Ay ve yıl</string>
+    <string name="month_picker_history_since">%1$s tarihinden beri geçmiş</string>
+    <string name="month_picker_future_unavailable">Gelecek aylar kullanılamaz.</string>
 
     //placeholders
     <string name="name_placeholder">Adınızı girin</string>

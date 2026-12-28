@@ -55,13 +55,16 @@ import com.renansilva235.controlador_habitos.viewModel.habit.HabitDetailViewMode
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.YearMonth
 
 @Composable
 fun HabitDetailScreen(
     habitId: String,
     onBack: () -> Unit = {},
     onNavigateToStatistics: () -> Unit = {},
-    onNavigateToMonthPicker: () -> Unit = {}
+    onNavigateToMonthPicker: (YearMonth, YearMonth) -> Unit = { _, _ -> },
+    pickedMonth: String? = null,
+    onPickedMonthHandled: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
@@ -85,6 +88,13 @@ fun HabitDetailScreen(
 
     LaunchedEffect(Unit) {
         viewModel.loadAll()
+    }
+
+    LaunchedEffect(pickedMonth) {
+        if (pickedMonth != null) {
+            viewModel.selectMonth(YearMonth.parse(pickedMonth))
+            onPickedMonthHandled()
+        }
     }
 
     LaunchedEffect(viewModel.loadError) {
@@ -240,7 +250,9 @@ fun HabitDetailScreen(
                         canGoNext = viewModel.canGoNext,
                         onPrevious = { viewModel.goToPreviousMonth() },
                         onNext = { viewModel.goToNextMonth() },
-                        onTitleClick = onNavigateToMonthPicker,
+                        onTitleClick = {
+                            onNavigateToMonthPicker(viewModel.firstMonth, viewModel.selectedMonth)
+                        },
                         onDayClick = { date -> selectedDate = date }
                     )
                 }
