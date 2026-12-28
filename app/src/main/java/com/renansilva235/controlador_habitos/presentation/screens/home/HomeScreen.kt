@@ -75,6 +75,7 @@ fun HomeScreen(
     onNavigateToProfile: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
     onNavigateToHowItWorks: () -> Unit = {},
+    onOpenHabit: (HabitResponse) -> Unit = {},
     onEditHabit: (HabitResponse) -> Unit = {},
     confirmationMessage: Int? = null,
     onConfirmationShown: () -> Unit = {}
@@ -250,6 +251,7 @@ fun HomeScreen(
                     items(filteredHabits, key = { it.id }) { habit ->
                         HabitCard(
                             habit = habit,
+                            onClick = { onOpenHabit(habit) },
                             onEditName = { onEditHabit(habit) },
                             onArchive = { habitToArchive = habit }
                         )
@@ -387,6 +389,7 @@ private fun sortOrderLabel(order: HabitSortOrder): Int {
 @Composable
 fun HabitCard(
     habit: HabitResponse,
+    onClick: () -> Unit,
     onEditName: () -> Unit,
     onArchive: () -> Unit,
     modifier: Modifier = Modifier
@@ -403,6 +406,7 @@ fun HabitCard(
                 color = colorResource(R.color.primary).copy(alpha = 0.15f),
                 shape = RoundedCornerShape(20.dp)
             )
+            .clickable { onClick() }
             .padding(20.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)

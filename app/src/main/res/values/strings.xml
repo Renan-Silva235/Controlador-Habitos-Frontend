@@ -55,6 +55,21 @@
     <string name="archive_habit_message">The habit will be available in Archived habits and won\'t be able to receive new records while archived.</string>
     <string name="archive_habit_note">Your history and statistics will be preserved.</string>
     <string name="archive_button">Archive</string>
+    <string name="habit_created_on">Created on %1$s</string>
+    <string name="current_streak">Current streak</string>
+    <string name="longest_streak">Longest streak</string>
+    <string name="relapses">Relapses</string>
+    <string name="view_statistics">VIEW STATISTICS</string>
+    <string name="legend_calm">Resisted calmly</string>
+    <string name="legend_struggle">Resisted, but had difficulty</string>
+    <string name="legend_relapse">Had a relapse</string>
+    <string name="calendar_hint">Select a day to log or change it. Future days are unavailable.</string>
+    <string name="viewing_month">Viewing %1$s</string>
+    <string name="daily_log_title">How was your day?</string>
+    <string name="daily_log_subtitle">One log per day. You can change it later.</string>
+    <string name="daily_log_option_calm">I resisted calmly</string>
+    <string name="daily_log_option_struggle">I resisted, but had difficulty</string>
+    <string name="daily_log_option_relapse">I had a relapse</string>
 
     <!-- Placeholders -->
     <string name="name_placeholder">Enter your name</string>
@@ -70,6 +85,7 @@
     <string name="habit_name_updated">Name updated. Your history was preserved.</string>
     <string name="habit_created">Habit created. Your first record starts the streak.</string>
     <string name="habit_archived">%1$s was archived.</string>
+    <string name="daily_log_updated">Log updated.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Name must contain between 3 and 100 characters and only letters and spaces.</string>

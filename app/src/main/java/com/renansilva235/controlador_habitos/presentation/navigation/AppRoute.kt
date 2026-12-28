@@ -10,6 +10,11 @@ sealed class AppRoute(val route: String){
             return  "edit_habit/${Uri.encode(habitId)}"
         }
     }
+    data object HabitDetail : AppRoute("habit_detail/{habitId}"){
+        fun createRoute(habitId: String) : String{
+            return  "habit_detail/${Uri.encode(habitId)}"
+        }
+    }
     data object VerificationEmail : AppRoute("verification_email/{email}"){
         fun createRoute(email: String) : String{
             return  "verification_email/${Uri.encode(email)}"

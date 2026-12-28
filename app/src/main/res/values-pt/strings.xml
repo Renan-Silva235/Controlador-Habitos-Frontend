@@ -55,6 +55,21 @@
     <string name="archive_habit_message">O hábito ficará disponível em Hábitos Arquivados e não poderá receber novos registros enquanto estiver arquivado.</string>
     <string name="archive_habit_note">Seu histórico e suas estatísticas serão preservados.</string>
     <string name="archive_button">Arquivar</string>
+    <string name="habit_created_on">Criado em %1$s</string>
+    <string name="current_streak">Sequência atual</string>
+    <string name="longest_streak">Maior sequência</string>
+    <string name="relapses">Recaídas</string>
+    <string name="view_statistics">VER ESTATÍSTICAS</string>
+    <string name="legend_calm">Resistiu com tranquilidade</string>
+    <string name="legend_struggle">Resistiu, mas teve dificuldade</string>
+    <string name="legend_relapse">Teve uma recaída</string>
+    <string name="calendar_hint">Selecione um dia para registrar ou alterar. Dias futuros ficam indisponíveis.</string>
+    <string name="viewing_month">Consulta de %1$s</string>
+    <string name="daily_log_title">Como foi seu dia?</string>
+    <string name="daily_log_subtitle">Um registro por dia. Você pode alterá-lo depois.</string>
+    <string name="daily_log_option_calm">Resisti com tranquilidade</string>
+    <string name="daily_log_option_struggle">Resisti, mas tive dificuldade</string>
+    <string name="daily_log_option_relapse">Tive uma recaída</string>
 
     //placeholders
     <string name="name_placeholder">Digite o seu nome</string>
@@ -70,6 +85,7 @@
     <string name="habit_name_updated">Nome atualizado. Seu histórico foi preservado.</string>
     <string name="habit_created">Hábito criado. Seu primeiro registro inicia a sequência.</string>
     <string name="habit_archived">%1$s foi arquivado.</string>
+    <string name="daily_log_updated">Registro atualizado.</string>
 
     //mensagens personalizadas de erros de cada campo
     <string name="name_error">O nome deve ter entre 3 a 100 caracteres e conter apenas letras e espaços.</string>

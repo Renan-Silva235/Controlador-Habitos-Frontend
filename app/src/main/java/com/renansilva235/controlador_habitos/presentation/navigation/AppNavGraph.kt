@@ -12,6 +12,7 @@ import androidx.navigation.navArgument
 import com.renansilva235.controlador_habitos.R
 import com.renansilva235.controlador_habitos.presentation.screens.auth.LoginScreen
 import com.renansilva235.controlador_habitos.presentation.screens.habit.create.CreateHabitScreen
+import com.renansilva235.controlador_habitos.presentation.screens.habit.detail.HabitDetailScreen
 import com.renansilva235.controlador_habitos.presentation.screens.habit.edit.EditHabitScreen
 import com.renansilva235.controlador_habitos.presentation.screens.home.HomeScreen
 import com.renansilva235.controlador_habitos.presentation.screens.user.RegisterScreen
@@ -61,6 +62,9 @@ fun AppNavGraph() {
                 onNavigateToCreateHabit = {
                     navController.navigate(AppRoute.CreateHabit.route)
                 },
+                onOpenHabit = { habit ->
+                    navController.navigate(AppRoute.HabitDetail.createRoute(habit.id))
+                },
                 onEditHabit = { habit ->
                     navController.navigate(AppRoute.EditHabit.createRoute(habit.id))
                 },
@@ -99,6 +103,19 @@ fun AppNavGraph() {
                         ?.set(CONFIRMATION_MESSAGE_KEY, R.string.habit_name_updated)
                     navController.popBackStack()
                 }
+            )
+        }
+
+        composable(
+            route = AppRoute.HabitDetail.route,
+            arguments = listOf(
+                navArgument("habitId") { type = NavType.StringType }
+            )
+        ) { backStackEntry ->
+            val habitId = backStackEntry.arguments?.getString("habitId") ?: ""
+            HabitDetailScreen(
+                habitId = habitId,
+                onBack = { navController.popBackStack() }
             )
         }
 
