@@ -83,6 +83,16 @@
     <string name="statistics_empty">Aún no hay registros. Tu evolución aparecerá aquí después del primer registro.</string>
     <string name="statistics_color_hint">Cada color representa un tipo de registro.</string>
     <string name="statistics_month_summary">%1$d tranquilo · %2$d dificultad · %3$d recaída</string>
+    <plurals name="days_count">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <string name="habit_card_longest_streak">Mayor racha: %1$s</string>
+    <string name="habit_card_last_log">Último registro</string>
+    <string name="last_log_calm">Tranquilo</string>
+    <string name="last_log_struggle">Dificultad</string>
+    <string name="last_log_relapse">Recaída</string>
+    <string name="last_log_none">Sin registro</string>
 
     //placeholders
     <string name="name_placeholder">Introduce tu nombre</string>
