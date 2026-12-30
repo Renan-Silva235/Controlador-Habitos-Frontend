@@ -55,6 +55,44 @@
     <string name="archive_habit_message">El hábito estará disponible en Hábitos archivados y no podrá recibir nuevos registros mientras esté archivado.</string>
     <string name="archive_habit_note">Tu historial y tus estadísticas se conservarán.</string>
     <string name="archive_button">Archivar</string>
+    <string name="habit_created_on">Creado el %1$s</string>
+    <string name="current_streak">Racha actual</string>
+    <string name="longest_streak">Mayor racha</string>
+    <string name="relapses">Recaídas</string>
+    <string name="view_statistics">VER ESTADÍSTICAS</string>
+    <string name="legend_calm">Resistió con tranquilidad</string>
+    <string name="legend_struggle">Resistió, pero tuvo dificultad</string>
+    <string name="legend_relapse">Tuvo una recaída</string>
+    <string name="calendar_hint">Selecciona un día para registrar o cambiar. Los días futuros no están disponibles.</string>
+    <string name="viewing_month">Consulta de %1$s</string>
+    <string name="daily_log_title">¿Cómo fue tu día?</string>
+    <string name="daily_log_subtitle">Un registro por día. Puedes cambiarlo después.</string>
+    <string name="daily_log_option_calm">Resistí con tranquilidad</string>
+    <string name="daily_log_option_struggle">Resistí, pero tuve dificultad</string>
+    <string name="daily_log_option_relapse">Tuve una recaída</string>
+    <string name="month_picker_title">Mes y año</string>
+    <string name="month_picker_history_since">Historial desde %1$s</string>
+    <string name="month_picker_future_unavailable">Los meses futuros no están disponibles.</string>
+    <string name="statistics_title">Estadísticas</string>
+    <string name="statistics_summary_title">Resumen general</string>
+    <string name="statistics_since">Desde %1$s</string>
+    <string name="statistics_calm">Tranquilos</string>
+    <string name="statistics_struggle">Dificultad</string>
+    <string name="statistics_weekly_title">Evolución semanal</string>
+    <string name="statistics_monthly_title">Evolución mensual</string>
+    <string name="statistics_empty">Aún no hay registros. Tu evolución aparecerá aquí después del primer registro.</string>
+    <string name="statistics_color_hint">Cada color representa un tipo de registro.</string>
+    <string name="statistics_month_summary">%1$d tranquilo · %2$d dificultad · %3$d recaída</string>
+    <plurals name="days_count">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <string name="habit_card_longest_streak">Mayor racha: %1$s</string>
+    <string name="habit_card_last_log">Último registro</string>
+    <string name="last_log_calm">Tranquilo</string>
+    <string name="last_log_struggle">Dificultad</string>
+    <string name="last_log_relapse">Recaída</string>
+    <string name="last_log_none">Sin registro</string>
 
     //placeholders
     <string name="name_placeholder">Introduce tu nombre</string>
@@ -70,6 +108,7 @@
     <string name="habit_name_updated">Nombre actualizado. Tu historial se conservó.</string>
     <string name="habit_created">Hábito creado. Tu primer registro inicia la racha.</string>
     <string name="habit_archived">%1$s fue archivado.</string>
+    <string name="daily_log_updated">Registro actualizado.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">El nombre debe tener entre 3 y 100 caracteres y contener solo letras y espacios.</string>

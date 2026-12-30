@@ -5,5 +5,18 @@
     <color name="background">#F5F8F6</color>
     <color name="backgroundBannerColor">#E4F2E9</color>
     <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64776E</color>
     <color name="fieldError">#FF0000</color>
+
+    <color name="status_calm_text">#237A5A</color>
+    <color name="status_struggle_text">#916410</color>
+    <color name="status_struggle_background">#FFF2D4</color>
+    <color name="status_relapse_text">#B93E46</color>
+    <color name="status_relapse_background">#FCEAEC</color>
+
+    <color name="calendar_future_text">#BAC4C1</color>
+    <color name="calendar_arrow_disabled">#D1D7D4</color>
+
+    <color name="chart_struggle">#D9A633</color>
+    <color name="chart_relapse">#D6636C</color>
 </resources>

@@ -69,12 +69,15 @@ import com.renansilva235.controlador_habitos.security.TokenStorage
 import com.renansilva235.controlador_habitos.utils.localization.StringValue
 import com.renansilva235.controlador_habitos.viewModel.home.HomeViewModel
 import kotlinx.coroutines.delay
+import androidx.compose.ui.res.pluralStringResource
+import com.renansilva235.controlador_habitos.data.remote.enums.DailyLogStatus
 @Composable
 fun HomeScreen(
     onNavigateToCreateHabit: () -> Unit = {},
     onNavigateToProfile: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
     onNavigateToHowItWorks: () -> Unit = {},
+    onOpenHabit: (HabitResponse) -> Unit = {},
     onEditHabit: (HabitResponse) -> Unit = {},
     confirmationMessage: Int? = null,
     onConfirmationShown: () -> Unit = {}
@@ -250,6 +253,7 @@ fun HomeScreen(
                     items(filteredHabits, key = { it.id }) { habit ->
                         HabitCard(
                             habit = habit,
+                            onClick = { onOpenHabit(habit) },
                             onEditName = { onEditHabit(habit) },
                             onArchive = { habitToArchive = habit }
                         )
@@ -387,13 +391,14 @@ private fun sortOrderLabel(order: HabitSortOrder): Int {
 @Composable
 fun HabitCard(
     habit: HabitResponse,
+    onClick: () -> Unit,
     onEditName: () -> Unit,
     onArchive: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
 
-    Row(
+    Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
@@ -403,76 +408,170 @@ fun HabitCard(
                 color = colorResource(R.color.primary).copy(alpha = 0.15f),
                 shape = RoundedCornerShape(20.dp)
             )
+            .clickable { onClick() }
             .padding(20.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clip(CircleShape)
-                .background(colorResource(R.color.backgroundBannerColor)),
-            contentAlignment = Alignment.Center
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Icon(
-                imageVector = Icons.Outlined.Smartphone,
-                contentDescription = null,
-                tint = colorResource(R.color.primary)
-            )
-        }
-
-        Text(
-            text = habit.name,
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.titleLarge.copy(
-                fontWeight = FontWeight.Bold
-            ),
-            color = colorResource(R.color.second)
-        )
-
-        Box {
-            IconButton(onClick = { menuExpanded = true }) {
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .background(colorResource(R.color.backgroundBannerColor)),
+                contentAlignment = Alignment.Center
+            ) {
                 Icon(
-                    imageVector = Icons.Default.MoreVert,
+                    imageVector = Icons.Outlined.Smartphone,
                     contentDescription = null,
                     tint = colorResource(R.color.primary)
                 )
             }
 
-            DropdownMenu(
-                expanded = menuExpanded,
-                onDismissRequest = { menuExpanded = false },
-                modifier = Modifier.background(Color.White)
-            ) {
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            text = stringResource(R.string.habit_menu_edit_name),
-                            color = colorResource(R.color.primary),
-                            fontWeight = FontWeight.Bold
+            Text(
+                text = habit.name,
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontWeight = FontWeight.Bold
+                ),
+                color = colorResource(R.color.second)
+            )
+
+            Box {
+                IconButton(onClick = { menuExpanded = true }) {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = null,
+                        tint = colorResource(R.color.primary)
+                    )
+                }
+
+                DropdownMenu(
+                    expanded = menuExpanded,
+                    onDismissRequest = { menuExpanded = false },
+                    modifier = Modifier.background(Color.White)
+                ) {
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = stringResource(R.string.habit_menu_edit_name),
+                                color = colorResource(R.color.primary),
+                                fontWeight = FontWeight.Bold
+                            )
+                        },
+                        onClick = {
+                            menuExpanded = false
+                            onEditName()
+                        }
+                    )
+
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = stringResource(R.string.habit_menu_archive),
+                                color = colorResource(R.color.primary),
+                                fontWeight = FontWeight.Bold
+                            )
+                        },
+                        onClick = {
+                            menuExpanded = false
+                            onArchive()
+                        }
+                    )
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top
+        ) {
+            Text(
+                text = pluralStringResource(
+                    R.plurals.days_count,
+                    habit.currentStreak,
+                    habit.currentStreak
+                ),
+                modifier = Modifier.weight(1f),
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                color = colorResource(R.color.second)
+            )
+
+            Text(
+                text = stringResource(R.string.current_streak),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(top = 4.dp),
+                fontSize = 12.sp,
+                color = colorResource(R.color.text_secondary)
+            )
+        }
+
+        Text(
+            text = stringResource(
+                R.string.habit_card_longest_streak,
+                pluralStringResource(
+                    R.plurals.days_count,
+                    habit.longestStreak,
+                    habit.longestStreak
+                )
+            ),
+            fontSize = 14.sp,
+            color = colorResource(R.color.text_secondary)
+        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.habit_card_last_log),
+                fontSize = 13.sp,
+                color = colorResource(R.color.text_secondary)
+            )
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .background(
+                            colorResource(lastLogColor(habit.lastLogStatus)),
+                            CircleShape
                         )
-                    },
-                    onClick = {
-                        menuExpanded = false
-                        onEditName()
-                    }
                 )
 
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            text = stringResource(R.string.habit_menu_archive),
-                            color = colorResource(R.color.primary),
-                            fontWeight = FontWeight.Bold
-                        )
-                    },
-                    onClick = {
-                        menuExpanded = false
-                        onArchive()
-                    }
+                Text(
+                    text = stringResource(lastLogLabel(habit.lastLogStatus)),
+                    modifier = Modifier.padding(start = 6.dp),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = colorResource(lastLogColor(habit.lastLogStatus))
                 )
             }
         }
+    }
+}
+
+private fun lastLogLabel(status: DailyLogStatus?): Int {
+    return when (status) {
+        DailyLogStatus.TRANQUILO -> R.string.last_log_calm
+        DailyLogStatus.DIFICULDADE -> R.string.last_log_struggle
+        DailyLogStatus.RECAIDA -> R.string.last_log_relapse
+        null -> R.string.last_log_none
+    }
+}
+
+private fun lastLogColor(status: DailyLogStatus?): Int {
+    return when (status) {
+        DailyLogStatus.TRANQUILO -> R.color.status_calm_text
+        DailyLogStatus.DIFICULDADE -> R.color.status_struggle_text
+        DailyLogStatus.RECAIDA -> R.color.status_relapse_text
+        null -> R.color.text_secondary
     }
 }
 
