@@ -2,6 +2,7 @@ package com.renansilva235.controlador_habitos.presentation.screens.statistics.co
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -50,7 +51,7 @@ fun StatisticsMonthSelector(
                 .background(colorResource(R.color.backgroundBannerColor))
                 .clickable { expanded = true },
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center
+            horizontalArrangement = Arrangement.Center
         ) {
             Text(
                 text = selectedMonth.month.getDisplayName(TextStyle.FULL_STANDALONE, locale)
