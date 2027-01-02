@@ -13,6 +13,11 @@ object DateFormatter {
         return date.format(DateTimeFormatter.ofPattern(pattern, locale))
     }
 
+    fun shortDate(date: LocalDate, locale: Locale): String {
+        val pattern = DateFormat.getBestDateTimePattern(locale, "dMMMy")
+        return date.format(DateTimeFormatter.ofPattern(pattern, locale))
+    }
+
     fun monthAndYear(month: YearMonth, locale: Locale): String {
         val pattern = DateFormat.getBestDateTimePattern(locale, "MMMMy")
         return month.format(DateTimeFormatter.ofPattern(pattern, locale))

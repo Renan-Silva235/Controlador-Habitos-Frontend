@@ -93,6 +93,24 @@
     <string name="last_log_struggle">Dificultad</string>
     <string name="last_log_relapse">Recaída</string>
     <string name="last_log_none">Sin registro</string>
+    <string name="profile_title">Perfil</string>
+    <string name="archived_habits_title">Hábitos archivados</string>
+    <string name="profile_how_it_works">Cómo funciona</string>
+    <string name="settings">Configuración</string>
+    <string name="privacy_policy">Política de Privacidad</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="archived_habits_subtitle">Historial guardado, a tu ritmo.</string>
+    <string name="archived_on">Archivado el %1$s</string>
+    <plurals name="archived_relapse_count">
+        <item quantity="one">%1$d recaída</item>
+        <item quantity="other">%1$d recaídas</item>
+    </plurals>
+    <string name="view_history">Ver historial</string>
+    <string name="archived_habits_footer">Los hábitos archivados no reciben nuevos registros.</string>
+    <string name="restore_habit">Restaurar hábito</string>
+    <string name="restore_habit_title">¿Restaurar hábito?</string>
+    <string name="restore_habit_message">El hábito volverá a tu lista de hábitos y podrá recibir nuevos registros otra vez.</string>
+    <string name="restore_button">Restaurar</string>
 
     //placeholders
     <string name="name_placeholder">Introduce tu nombre</string>
@@ -109,6 +127,7 @@
     <string name="habit_created">Hábito creado. Tu primer registro inicia la racha.</string>
     <string name="habit_archived">%1$s fue archivado.</string>
     <string name="daily_log_updated">Registro actualizado.</string>
+    <string name="habit_restored">%1$s fue restaurado.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">El nombre debe tener entre 3 y 100 caracteres y contener solo letras y espacios.</string>

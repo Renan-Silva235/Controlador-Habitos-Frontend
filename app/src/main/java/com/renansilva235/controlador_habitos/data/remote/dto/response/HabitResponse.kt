@@ -16,5 +16,7 @@ data class ArchivedHabitResponse(
     val id: String,
     val name: String,
     val createdAt: String,
-    val archivedAt: String
+    val archivedAt: String,
+    val longestStreak: Int = 0,
+    val relapseCount: Long = 0
 )
