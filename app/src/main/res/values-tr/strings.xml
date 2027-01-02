@@ -93,6 +93,24 @@
     <string name="last_log_struggle">Zorlanma</string>
     <string name="last_log_relapse">Nüks</string>
     <string name="last_log_none">Kayıt yok</string>
+    <string name="profile_title">Profil</string>
+    <string name="archived_habits_title">Arşivlenmiş alışkanlıklar</string>
+    <string name="profile_how_it_works">Nasıl çalışır</string>
+    <string name="settings">Ayarlar</string>
+    <string name="privacy_policy">Gizlilik Politikası</string>
+    <string name="logout">Çıkış yap</string>
+    <string name="archived_habits_subtitle">Geçmiş saklanıyor, kendi temponda.</string>
+    <string name="archived_on">%1$s tarihinde arşivlendi</string>
+    <plurals name="archived_relapse_count">
+        <item quantity="one">%1$d nüks</item>
+        <item quantity="other">%1$d nüks</item>
+    </plurals>
+    <string name="view_history">Geçmişi gör</string>
+    <string name="archived_habits_footer">Arşivlenmiş alışkanlıklara yeni kayıt eklenemez.</string>
+    <string name="restore_habit">Alışkanlığı geri yükle</string>
+    <string name="restore_habit_title">Alışkanlık geri yüklensin mi?</string>
+    <string name="restore_habit_message">Alışkanlık listenize geri dönecek ve yeniden kayıt alabilecek.</string>
+    <string name="restore_button">Geri yükle</string>
 
     //placeholders
     <string name="name_placeholder">Adınızı girin</string>
@@ -109,6 +127,7 @@
     <string name="habit_created">Alışkanlık oluşturuldu. İlk kaydın seriyi başlatır.</string>
     <string name="habit_archived">%1$s arşivlendi.</string>
     <string name="daily_log_updated">Kayıt güncellendi.</string>
+    <string name="habit_restored">%1$s geri yüklendi.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Ad 3 ile 100 karakter arasında olmalı ve yalnızca harf ve boşluk içermelidir.</string>

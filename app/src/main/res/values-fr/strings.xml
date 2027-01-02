@@ -93,6 +93,24 @@
     <string name="last_log_struggle">Difficulté</string>
     <string name="last_log_relapse">Rechute</string>
     <string name="last_log_none">Aucun enregistrement</string>
+    <string name="profile_title">Profil</string>
+    <string name="archived_habits_title">Habitudes archivées</string>
+    <string name="profile_how_it_works">Comment ça marche</string>
+    <string name="settings">Paramètres</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="logout">Se déconnecter</string>
+    <string name="archived_habits_subtitle">Historique conservé, à votre rythme.</string>
+    <string name="archived_on">Archivée le %1$s</string>
+    <plurals name="archived_relapse_count">
+        <item quantity="one">%1$d rechute</item>
+        <item quantity="other">%1$d rechutes</item>
+    </plurals>
+    <string name="view_history">Voir l\'historique</string>
+    <string name="archived_habits_footer">Les habitudes archivées ne reçoivent pas de nouveaux enregistrements.</string>
+    <string name="restore_habit">Restaurer l\'habitude</string>
+    <string name="restore_habit_title">Restaurer l\'habitude ?</string>
+    <string name="restore_habit_message">L\'habitude reviendra dans votre liste d\'habitudes et pourra de nouveau recevoir des enregistrements.</string>
+    <string name="restore_button">Restaurer</string>
 
     //placeholders
     <string name="name_placeholder">Saisissez votre nom</string>
@@ -109,6 +127,7 @@
     <string name="habit_created">Habitude créée. Votre premier enregistrement lance la série.</string>
     <string name="habit_archived">%1$s a été archivée.</string>
     <string name="daily_log_updated">Enregistrement mis à jour.</string>
+    <string name="habit_restored">%1$s a été restaurée.</string>
 
     //mensagens personalizadas de erros da API
     <string name="name_error">Le nom doit contenir entre 3 et 100 caractères et uniquement des lettres et des espaces.</string>

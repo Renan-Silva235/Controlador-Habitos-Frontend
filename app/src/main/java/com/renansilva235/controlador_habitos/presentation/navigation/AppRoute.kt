@@ -4,6 +4,8 @@ sealed class AppRoute(val route: String){
     data object Login : AppRoute("Login")
     data object Register : AppRoute("Register")
     data object Home : AppRoute("Home")
+    data object Profile : AppRoute("Profile")
+    data object ArchivedHabits : AppRoute("ArchivedHabits")
     data object CreateHabit : AppRoute("CreateHabit")
     data object EditHabit : AppRoute("edit_habit/{habitId}"){
         fun createRoute(habitId: String) : String{

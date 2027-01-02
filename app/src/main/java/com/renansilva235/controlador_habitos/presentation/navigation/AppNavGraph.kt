@@ -16,11 +16,12 @@ import com.renansilva235.controlador_habitos.presentation.screens.habit.detail.H
 import com.renansilva235.controlador_habitos.presentation.screens.habit.detail.MonthPickerScreen
 import com.renansilva235.controlador_habitos.presentation.screens.habit.edit.EditHabitScreen
 import com.renansilva235.controlador_habitos.presentation.screens.home.HomeScreen
+import com.renansilva235.controlador_habitos.presentation.screens.profile.ProfileScreen
 import com.renansilva235.controlador_habitos.presentation.screens.statistics.StatisticsScreen
 import com.renansilva235.controlador_habitos.presentation.screens.user.RegisterScreen
 import com.renansilva235.controlador_habitos.presentation.screens.user.VerificationEmailScreen
 import java.time.YearMonth
-
+import com.renansilva235.controlador_habitos.presentation.screens.archived.ArchivedHabitsScreen
 private const val CONFIRMATION_MESSAGE_KEY = "confirmation_message"
 private const val PICKED_MONTH_KEY = "picked_month"
 
@@ -66,6 +67,9 @@ fun AppNavGraph() {
                 onNavigateToCreateHabit = {
                     navController.navigate(AppRoute.CreateHabit.route)
                 },
+                onNavigateToProfile = {
+                    navController.navigate(AppRoute.Profile.route)
+                },
                 onOpenHabit = { habit ->
                     navController.navigate(AppRoute.HabitDetail.createRoute(habit.id))
                 },
@@ -76,6 +80,23 @@ fun AppNavGraph() {
                 onConfirmationShown = {
                     backStackEntry.savedStateHandle[CONFIRMATION_MESSAGE_KEY] = null
                 }
+            )
+        }
+
+        composable(route = AppRoute.Profile.route) {
+            ProfileScreen(
+                onBack = { navController.popBackStack() },
+                onOpenArchivedHabits = {
+                    navController.navigate(AppRoute.ArchivedHabits.route)
+                },
+                onLogout = {}
+            )
+        }
+
+        composable(route = AppRoute.ArchivedHabits.route) {
+            ArchivedHabitsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenHabitHistory = {}
             )
         }
 
